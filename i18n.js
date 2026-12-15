@@ -345,6 +345,108 @@ window.PORTFOLIO_I18N = {
   'Code and drawings ↗': ['코드 및 도면 ↗', 'কোড ও ড্রয়িং ↗'],
   'Open full screen ↗': ['전체 화면으로 열기 ↗', 'পূর্ণ স্ক্রিনে খুলুন ↗'],
 
+  // ---------- ESP32 smart home ----------
+  'ESP32 smart home + simulator ↓': ['ESP32 스마트 홈 + 시뮬레이터 ↓', 'ESP32 স্মার্ট হোম + সিমুলেটর ↓'],
+  'Project · IoT': ['프로젝트 · IoT', 'প্রকল্প · IoT'],
+  'ESP32 Smart Home Controller with a Phone App': ['휴대폰 앱으로 제어하는 ESP32 스마트 홈 컨트롤러', 'ফোন অ্যাপসহ ESP32 স্মার্ট হোম কন্ট্রোলার'],
+  'Dec 2026': ['2026년 12월', 'ডিসেম্বর ২০২৬'],
+  'App': ['앱', 'অ্যাপ'],
+  'web app, no install': ['웹 앱, 설치 불필요', 'ওয়েব অ্যাপ, ইনস্টল লাগে না'],
+  'A phone controls lights, a fan, a TV and a water pump through an ESP32 and a relay board, over Bluetooth or Wi-Fi. Every output can be renamed, given an icon or moved to another pin from the app, and the ESP32 keeps the setup in its flash, so every phone sees the same buttons. Sensors can switch outputs by themselves, and outputs can run on timers and weekly schedules. I wrote the firmware, the phone app, a one-click firmware installer and a 3D-printed box.':
+    ['휴대폰으로 ESP32와 릴레이 보드를 통해 조명, 선풍기, TV, 물 펌프를 Bluetooth 또는 Wi-Fi로 제어합니다. 모든 출력은 앱에서 이름, 아이콘, 핀을 바꿀 수 있고, ESP32가 설정을 플래시에 저장하므로 어느 휴대폰에서나 같은 버튼이 보입니다. 센서가 스스로 출력을 켜고 끌 수 있으며, 출력은 타이머와 주간 스케줄로도 동작합니다. 펌웨어, 휴대폰 앱, 원클릭 펌웨어 설치 페이지, 3D 프린팅 케이스를 직접 만들었습니다.',
+     'একটি ফোন ESP32 ও একটি রিলে বোর্ডের মাধ্যমে Bluetooth বা Wi-Fi দিয়ে লাইট, ফ্যান, টিভি ও পানির পাম্প নিয়ন্ত্রণ করে। অ্যাপ থেকে প্রতিটি আউটপুটের নাম, আইকন বা পিন বদলানো যায়, আর ESP32 সেটআপটি তার ফ্ল্যাশে রাখে, তাই প্রতিটি ফোনে একই বোতাম দেখা যায়। সেন্সর নিজে থেকেই আউটপুট চালু-বন্ধ করতে পারে, আর আউটপুট টাইমার ও সাপ্তাহিক শিডিউলেও চলে। ফার্মওয়্যার, ফোন অ্যাপ, এক-ক্লিকের ফার্মওয়্যার ইনস্টলার ও একটি 3D-প্রিন্টেড বাক্স আমি নিজে তৈরি করেছি।'],
+  'System overview: the phone app talks to the ESP32 firmware over Bluetooth LE or Wi-Fi, and a laptop over USB serial. The firmware drives a 4-channel relay module and the board LED, reads up to 8 sensors, and keeps its settings in flash.':
+    ['시스템 구성: 휴대폰 앱은 Bluetooth LE 또는 Wi-Fi로, 노트북은 USB 시리얼로 ESP32 펌웨어와 통신합니다. 펌웨어는 4채널 릴레이 모듈과 보드 LED를 구동하고, 센서를 최대 8개 읽으며, 설정을 플래시에 저장합니다.',
+     'সিস্টেমের রূপরেখা: ফোন অ্যাপ Bluetooth LE বা Wi-Fi দিয়ে, আর ল্যাপটপ USB সিরিয়াল দিয়ে ESP32 ফার্মওয়্যারের সাথে কথা বলে। ফার্মওয়্যার একটি ৪-চ্যানেল রিলে মডিউল ও বোর্ডের LED চালায়, সর্বোচ্চ ৮টি সেন্সর পড়ে এবং সেটিং ফ্ল্যাশে রাখে।'],
+  'Phone app': ['휴대폰 앱', 'ফোন অ্যাপ'],
+  'Browser on Wi-Fi': ['Wi-Fi의 브라우저', 'Wi-Fi-তে ব্রাউজার'],
+  'Laptop': ['노트북', 'ল্যাপটপ'],
+  'serial monitor, 115200': ['시리얼 모니터, 115200', 'সিরিয়াল মনিটর, 115200'],
+  'USB serial': ['USB 시리얼', 'USB সিরিয়াল'],
+  'ESP32 firmware v3': ['ESP32 펌웨어 v3', 'ESP32 ফার্মওয়্যার v3'],
+  'one text protocol on all 3 links': ['3가지 통신 모두 같은 텍스트 프로토콜', 'তিনটি সংযোগেই একই টেক্সট প্রোটোকল'],
+  'outputs + timers': ['출력 + 타이머', 'আউটপুট + টাইমার'],
+  'sensors + automations': ['센서 + 자동화', 'সেন্সর + অটোমেশন'],
+  'weekly schedules': ['주간 스케줄', 'সাপ্তাহিক শিডিউল'],
+  'serves the app over Wi-Fi': ['Wi-Fi로 앱 제공', 'Wi-Fi-তে অ্যাপ পরিবেশন'],
+  'settings in NVS flash': ['설정은 NVS 플래시에', 'সেটিং NVS ফ্ল্যাশে'],
+  'reply = whole state as JSON': ['응답 = 전체 상태 JSON', 'উত্তর = পুরো অবস্থা JSON-এ'],
+  'Relay module': ['릴레이 모듈', 'রিলে মডিউল'],
+  'Up to 8 sensors': ['센서 최대 8개', 'সর্বোচ্চ ৮টি সেন্সর'],
+  'Board LED': ['보드 LED', 'বোর্ডের LED'],
+  'GPIO 2, for testing': ['GPIO 2, 테스트용', 'GPIO 2, পরীক্ষার জন্য'],
+  'The same one-line text commands (SET 0 ON, TIMER 1 900 OFF, SENRULE …) work over Bluetooth, Wi-Fi and USB. Every app command is answered with the whole state as one JSON line, so the app never gets out of step.':
+    ['같은 한 줄 텍스트 명령(SET 0 ON, TIMER 1 900 OFF, SENRULE …)이 Bluetooth, Wi-Fi, USB에서 모두 동작합니다. 앱의 모든 명령에는 전체 상태가 JSON 한 줄로 응답되므로 앱 화면이 실제 상태와 어긋나지 않습니다.',
+     'একই এক-লাইনের টেক্সট কমান্ড (SET 0 ON, TIMER 1 900 OFF, SENRULE …) Bluetooth, Wi-Fi ও USB-তে চলে। অ্যাপের প্রতিটি কমান্ডের উত্তরে পুরো অবস্থা এক লাইনের JSON-এ আসে, তাই অ্যাপ কখনো আসল অবস্থা থেকে পিছিয়ে পড়ে না।'],
+  'Simulator of the ESP32 smart home controller': ['ESP32 스마트 홈 컨트롤러 시뮬레이터', 'ESP32 স্মার্ট হোম কন্ট্রোলারের সিমুলেটর'],
+  'Load the ESP32 simulator': ['ESP32 시뮬레이터 불러오기', 'ESP32 সিমুলেটর লোড করুন'],
+  'The phone in the simulator is the real app. It talks to a JavaScript port of the firmware: the same commands, automation rules, timers and schedules. Tap outputs in the app, move the sensor sliders, unplug a sensor, or type LIGHT ON into the serial monitor.':
+    ['시뮬레이터 속 휴대폰 화면은 실제 앱입니다. 펌웨어를 JavaScript로 옮긴 코드와 통신하며, 명령, 자동화 규칙, 타이머, 스케줄이 모두 같습니다. 앱에서 출력을 누르거나, 센서 슬라이더를 움직이거나, 센서 연결을 끊거나, 시리얼 모니터에 LIGHT ON을 입력해 보세요.',
+     'সিমুলেটরের ফোনটিতে আসল অ্যাপই চলছে। এটি ফার্মওয়্যারের JavaScript সংস্করণের সাথে কথা বলে: একই কমান্ড, অটোমেশন নিয়ম, টাইমার ও শিডিউল। অ্যাপে আউটপুট চাপুন, সেন্সরের স্লাইডার সরান, কোনো সেন্সরের সংযোগ খুলে দিন, অথবা সিরিয়াল মনিটরে LIGHT ON লিখুন।'],
+  'The real app ↗': ['실제 앱 ↗', 'আসল অ্যাপ ↗'],
+  'Firmware installer ↗': ['펌웨어 설치 페이지 ↗', 'ফার্মওয়্যার ইনস্টলার ↗'],
+  'One protocol, three links': ['하나의 프로토콜, 세 가지 통신', 'এক প্রোটোকল, তিন সংযোগ'],
+  'Bluetooth LE (Nordic UART service), HTTP and USB serial all feed the same command handler. I can test every feature from a serial monitor before the app has a button for it.':
+    ['Bluetooth LE(Nordic UART 서비스), HTTP, USB 시리얼이 모두 같은 명령 처리기로 들어갑니다. 그래서 앱에 버튼을 만들기 전에 시리얼 모니터로 모든 기능을 먼저 시험할 수 있습니다.',
+     'Bluetooth LE (Nordic UART সার্ভিস), HTTP ও USB সিরিয়াল সবই একই কমান্ড হ্যান্ডলারে যায়। তাই অ্যাপে বোতাম বানানোর আগেই সিরিয়াল মনিটর থেকে প্রতিটি ফিচার পরীক্ষা করতে পারি।'],
+  'iPhone and Android': ['iPhone과 Android', 'iPhone ও Android'],
+  'iPhones cannot use Classic Bluetooth, so the firmware uses Bluetooth LE. Safari has no Web Bluetooth, so on iPhone the app runs in the Bluefy browser; Android uses Chrome.':
+    ['iPhone은 Classic Bluetooth를 쓸 수 없어서 펌웨어는 Bluetooth LE를 사용합니다. Safari에는 Web Bluetooth가 없으므로 iPhone에서는 Bluefy 브라우저에서 앱을 실행하고, Android에서는 Chrome을 사용합니다.',
+     'iPhone Classic Bluetooth ব্যবহার করতে পারে না, তাই ফার্মওয়্যার Bluetooth LE ব্যবহার করে। Safari-তে Web Bluetooth নেই, তাই iPhone-এ অ্যাপটি Bluefy ব্রাউজারে চলে; Android-এ Chrome।'],
+  'The ESP32 serves its own app': ['ESP32가 직접 앱을 제공', 'ESP32 নিজেই অ্যাপ পরিবেশন করে'],
+  'A secure https page on GitHub cannot call a plain http device on the home network. So the firmware carries a copy of the app and serves it at esp32home.local, and a script regenerates that copy whenever the app changes.':
+    ['GitHub의 보안 https 페이지는 집 네트워크의 일반 http 장치를 호출할 수 없습니다. 그래서 펌웨어 안에 앱 사본을 넣어 esp32home.local에서 제공하고, 앱이 바뀔 때마다 스크립트로 그 사본을 다시 만듭니다.',
+     'GitHub-এর নিরাপদ https পেজ বাড়ির নেটওয়ার্কের সাধারণ http ডিভাইসকে কল করতে পারে না। তাই ফার্মওয়্যার অ্যাপের একটি কপি সাথে রাখে এবং esp32home.local-এ পরিবেশন করে, আর অ্যাপ বদলালেই একটি স্ক্রিপ্ট কপিটি নতুন করে তৈরি করে।'],
+  'Set up from the phone': ['휴대폰에서 설정', 'ফোন থেকেই সেটআপ'],
+  "Names, icons, pins, relay logic, sensors, automations and schedules are stored in the ESP32's flash (NVS). The firmware checks every pin it is given: flash and boot-strap pins are refused, and analog sensors must use ADC1, because ADC2 does not work while Wi-Fi is on.":
+    ['이름, 아이콘, 핀, 릴레이 논리, 센서, 자동화, 스케줄은 ESP32의 플래시(NVS)에 저장됩니다. 펌웨어는 받은 핀을 모두 검사합니다. 플래시용 핀과 부팅 스트랩 핀은 거부하고, Wi-Fi가 켜져 있으면 ADC2가 동작하지 않으므로 아날로그 센서는 ADC1만 쓰게 합니다.',
+     'নাম, আইকন, পিন, রিলে লজিক, সেন্সর, অটোমেশন ও শিডিউল ESP32-এর ফ্ল্যাশে (NVS) জমা থাকে। ফার্মওয়্যার দেওয়া প্রতিটি পিন যাচাই করে: ফ্ল্যাশ ও বুট-স্ট্র্যাপ পিন বাতিল হয়, আর অ্যানালগ সেন্সরকে ADC1 ব্যবহার করতে হয়, কারণ Wi-Fi চালু থাকলে ADC2 কাজ করে না।'],
+  'Automations': ['자동화', 'অটোমেশন'],
+  'Each sensor can switch an output when its value crosses a limit, with hysteresis so it does not chatter, and can switch it back after a hold time, for example: motion turns the light on, and it goes off 60 seconds after the motion stops.':
+    ['각 센서는 값이 기준을 넘으면 출력을 켜거나 끌 수 있고, 떨림을 막기 위해 히스테리시스를 두며, 유지 시간 뒤에 원래대로 되돌릴 수 있습니다. 예: 움직임이 감지되면 조명이 켜지고, 움직임이 멈추고 60초 뒤에 꺼집니다.',
+     'প্রতিটি সেন্সর তার মান একটি সীমা পার হলে আউটপুট চালু বা বন্ধ করতে পারে, হিস্টেরেসিস থাকায় বারবার কাঁপে না, আর নির্দিষ্ট সময় পরে আগের অবস্থায় ফেরাতে পারে। যেমন: নড়াচড়া হলে লাইট জ্বলে, আর নড়াচড়া থামার ৬০ সেকেন্ড পরে নিভে যায়।'],
+  'Updates keep the settings': ['업데이트해도 설정 유지', 'আপডেটেও সেটিং থাকে'],
+  'The web installer flashes the bootloader, partition table and app as separate parts instead of one 4 MB image, so an update never erases the saved outputs, sensors, schedules or Wi-Fi.':
+    ['웹 설치 페이지는 4 MB 이미지 하나 대신 부트로더, 파티션 테이블, 앱을 따로 기록합니다. 그래서 업데이트해도 저장된 출력, 센서, 스케줄, Wi-Fi 설정이 지워지지 않습니다.',
+     'ওয়েব ইনস্টলার একটি 4 MB ইমেজের বদলে বুটলোডার, পার্টিশন টেবিল ও অ্যাপ আলাদা অংশ হিসেবে লেখে, তাই আপডেট করলেও সংরক্ষিত আউটপুট, সেন্সর, শিডিউল বা Wi-Fi মুছে যায় না।'],
+  'A build problem on my laptop': ['노트북에서 생긴 빌드 문제', 'আমার ল্যাপটপে বিল্ডের সমস্যা'],
+  'The ESP32 linker failed because my Windows user folder name is in Korean. A junction did not help, so the build maps that folder to a drive letter (subst X:) before compiling.':
+    ['Windows 사용자 폴더 이름이 한글이라 ESP32 링커가 실패했습니다. 정션(junction)으로는 해결되지 않아, 컴파일 전에 그 폴더를 드라이브 문자(subst X:)로 연결합니다.',
+     'আমার Windows ইউজার ফোল্ডারের নাম কোরিয়ান ভাষায় হওয়ায় ESP32 লিংকার ব্যর্থ হচ্ছিল। জাংশন দিয়ে কাজ হয়নি, তাই কম্পাইলের আগে বিল্ড সেই ফোল্ডারকে একটি ড্রাইভ লেটারে (subst X:) যুক্ত করে।'],
+  'Hardware': ['하드웨어', 'হার্ডওয়্যার'],
+  'Part': ['부품', 'যন্ত্রাংশ'],
+  'Use': ['용도', 'ব্যবহার'],
+  'ESP32-WROOM-32 DevKit, 30 pins': ['ESP32-WROOM-32 DevKit, 30핀', 'ESP32-WROOM-32 DevKit, ৩০ পিন'],
+  'Controller: Wi-Fi, Bluetooth LE, 4 MB flash': ['컨트롤러: Wi-Fi, Bluetooth LE, 4 MB 플래시', 'কন্ট্রোলার: Wi-Fi, Bluetooth LE, 4 MB ফ্ল্যাশ'],
+  '4-channel 5 V relay module': ['4채널 5 V 릴레이 모듈', '৪-চ্যানেল 5 V রিলে মডিউল'],
+  'Switches the loads. Its inputs are active-LOW; the logic can be flipped per output in the app.':
+    ['부하를 켜고 끕니다. 입력은 LOW에서 동작하며, 앱에서 출력마다 논리를 반대로 바꿀 수 있습니다.', 'লোড চালু-বন্ধ করে। এর ইনপুট LOW-তে সক্রিয়; অ্যাপে প্রতিটি আউটপুটের লজিক উল্টে দেওয়া যায়।'],
+  'Screw-terminal adapter for the 30-pin ESP32': ['30핀 ESP32용 나사 단자 어댑터', '৩০-পিন ESP32-এর স্ক্রু-টার্মিনাল অ্যাডাপ্টার'],
+  'Wiring without soldering': ['납땜 없이 배선', 'সোল্ডার ছাড়াই তার সংযোগ'],
+  '3D-printed box, 84 × 69 × 64 mm': ['3D 프린팅 케이스, 84 × 69 × 64 mm', '3D-প্রিন্টেড বাক্স, 84 × 69 × 64 mm'],
+  'Holds the DevKit on its terminal board, with wire slots, a USB-C opening and wall tabs. Designed in Python.':
+    ['단자 보드에 꽂은 DevKit을 담으며, 배선 구멍, USB-C 구멍, 벽 고정 탭이 있습니다. Python으로 설계했습니다.', 'টার্মিনাল বোর্ডসহ DevKit রাখে, তারের খাঁজ, USB-C ছিদ্র ও দেয়ালে লাগানোর ট্যাব আছে। Python দিয়ে ডিজাইন করা।'],
+  'Sensors (any mix, up to 8)': ['센서 (자유 조합, 최대 8개)', 'সেন্সর (যেকোনো মিশ্রণ, সর্বোচ্চ ৮টি)'],
+  'PIR, door reed, buttons, TTP223 touch, LDR, soil, gas, DHT11/DHT22, DS18B20, HC-SR04':
+    ['PIR, 문 리드 스위치, 버튼, TTP223 터치, LDR, 토양, 가스, DHT11/DHT22, DS18B20, HC-SR04', 'PIR, দরজার রিড সুইচ, বোতাম, TTP223 টাচ, LDR, মাটি, গ্যাস, DHT11/DHT22, DS18B20, HC-SR04'],
+  'Tested on the real board over USB serial. The DHT, DS18B20 and HC-SR04 drivers are written but not yet tested with real parts.':
+    ['실제 보드에서 USB 시리얼로 시험했습니다. DHT, DS18B20, HC-SR04 드라이버는 작성했지만 아직 실제 부품으로는 시험하지 않았습니다.', 'আসল বোর্ডে USB সিরিয়াল দিয়ে পরীক্ষা করা হয়েছে। DHT, DS18B20 ও HC-SR04-এর ড্রাইভার লেখা হয়েছে, কিন্তু এখনো আসল যন্ত্রাংশ দিয়ে পরীক্ষা হয়নি।'],
+  'Default pin map': ['기본 핀 배치', 'ডিফল্ট পিন ম্যাপ'],
+  'Notes': ['비고', 'মন্তব্য'],
+  'Relay IN1, ON when LOW': ['릴레이 IN1, LOW일 때 ON', 'রিলে IN1, LOW হলে ON'],
+  'Relay IN2, ON when LOW': ['릴레이 IN2, LOW일 때 ON', 'রিলে IN2, LOW হলে ON'],
+  'Relay IN3, ON when LOW': ['릴레이 IN3, LOW일 때 ON', 'রিলে IN3, LOW হলে ON'],
+  'Relay IN4, ON when LOW': ['릴레이 IN4, LOW일 때 ON', 'রিলে IN4, LOW হলে ON'],
+  'Blue LED on the DevKit, ON when HIGH': ['DevKit의 파란 LED, HIGH일 때 ON', 'DevKit-এর নীল LED, HIGH হলে ON'],
+  'Free output pins: 2, 4, 5, 13–19, 21–23, 25–27, 32, 33. Analog sensors: GPIO 32–36 and 39 (ADC1). GPIO 34–39 are inputs only.':
+    ['출력으로 쓸 수 있는 핀: 2, 4, 5, 13–19, 21–23, 25–27, 32, 33. 아날로그 센서: GPIO 32–36, 39 (ADC1). GPIO 34–39는 입력 전용입니다.', 'আউটপুটের জন্য খালি পিন: 2, 4, 5, 13–19, 21–23, 25–27, 32, 33। অ্যানালগ সেন্সর: GPIO 32–36 ও 39 (ADC1)। GPIO 34–39 শুধু ইনপুট।'],
+  '3D model of the two-part box: a blue base with vents and a wall tab, and an orange lid with standoffs for a small perfboard.':
+    ['두 부분으로 된 케이스의 3D 모델: 통풍구와 벽 고정 탭이 있는 파란색 본체, 작은 만능기판용 스탠드오프가 있는 주황색 뚜껑.', 'দুই অংশের বাক্সের 3D মডেল: ভেন্ট ও দেয়ালের ট্যাবসহ নীল বেস, আর ছোট পারফবোর্ডের স্ট্যান্ডঅফসহ কমলা ঢাকনা।'],
+  'The box, modelled in Python and printed without supports. The lid has standoffs for a 4 × 6 cm perfboard.':
+    ['Python으로 모델링하고 서포트 없이 출력한 케이스. 뚜껑에는 4 × 6 cm 만능기판용 스탠드오프가 있습니다.', 'Python দিয়ে মডেল করা, সাপোর্ট ছাড়াই প্রিন্ট করা বাক্স। ঢাকনায় 4 × 6 cm পারফবোর্ডের জন্য স্ট্যান্ডঅফ আছে।'],
+  'Firmware, app and box on GitHub ↗': ['GitHub의 펌웨어, 앱, 케이스 ↗', 'GitHub-এ ফার্মওয়্যার, অ্যাপ ও বাক্স ↗'],
+  'Open the real app ↗': ['실제 앱 열기 ↗', 'আসল অ্যাপ খুলুন ↗'],
+
   // ---------- background (from CV) ----------
   'Education & experience ↓': ['학력 및 경력 ↓', 'শিক্ষা ও অভিজ্ঞতা ↓'],
   'Background': ['배경', 'পটভূমি'],

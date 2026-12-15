@@ -161,6 +161,7 @@ footer{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:
     <a class="btn" href="#conveyor">Conveyor sorter + 3D ↓</a>
     <a class="btn" href="#elevator">6-floor elevator + 3D ↓</a>
     <a class="btn" href="#solar">Solar charger selector ↓</a>
+    <a class="btn" href="#esp32">ESP32 smart home + simulator ↓</a>
     <a class="btn" href="#background">Education &amp; experience ↓</a>
   </div>
 </header>
@@ -406,6 +407,92 @@ footer{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:
     <button type="button" class="sim-load">Load the solar selector simulator</button>
   </div>
   <p class="caption">Runs the same logic as the final firmware. Press the buttons, hold NEXT for 5 seconds, speed up time to watch a whole day, or slide the sun down to see night mode. <a href="solar-simulator/final.html" target="_blank" rel="noopener">Open full screen ↗</a> · <a href="solar-simulator/" target="_blank" rel="noopener">First version with faults ↗</a> · <a href="https://github.com/haquemdnazmul/haquemdnazmul.github.io/tree/main/projects/solar-charger-selector" target="_blank" rel="noopener">Code and drawings ↗</a></p>
+</section>
+
+<section id="esp32" aria-labelledby="esp32-h">
+  <div class="project-head">
+    <span class="label">Project · IoT</span>
+    <h2 id="esp32-h">ESP32 Smart Home Controller with a Phone App</h2>
+    <div class="meta"><span><b>When</b> Dec 2026</span><span><b>Controller</b> ESP32-WROOM-32 DevKit</span><span><b>Links</b> Bluetooth LE · Wi-Fi · USB</span><span><b>App</b> web app, no install</span></div>
+  </div>
+  <p>A phone controls lights, a fan, a TV and a water pump through an ESP32 and a relay board, over Bluetooth or Wi-Fi. Every output can be renamed, given an icon or moved to another pin from the app, and the ESP32 keeps the setup in its flash, so every phone sees the same buttons. Sensors can switch outputs by themselves, and outputs can run on timers and weekly schedules. I wrote the firmware, the phone app, a one-click firmware installer and a 3D-printed box.</p>
+  <figure class="diagram" style="margin:0">
+    <svg viewBox="0 0 760 300" role="img" aria-label="System overview: the phone app talks to the ESP32 firmware over Bluetooth LE or Wi-Fi, and a laptop over USB serial. The firmware drives a 4-channel relay module and the board LED, reads up to 8 sensors, and keeps its settings in flash.">
+      <defs><marker id="arr5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--wire)"/></marker></defs>
+      <rect class="box" x="6" y="16" width="176" height="72" rx="4"/><text x="18" y="44" font-size="14">Phone app</text><text class="sub" x="18" y="66" font-size="10">GitHub Pages · Chrome / Bluefy</text>
+      <rect class="box" x="6" y="114" width="176" height="72" rx="4"/><text x="18" y="142" font-size="14">Browser on Wi-Fi</text><text class="sub" x="18" y="164" font-size="10">esp32home.local</text>
+      <rect class="box" x="6" y="212" width="176" height="72" rx="4"/><text x="18" y="240" font-size="14">Laptop</text><text class="sub" x="18" y="262" font-size="10">serial monitor, 115200</text>
+      <path class="wire" d="M182,52 H294" marker-end="url(#arr5)"/><text class="proto" x="188" y="44" style="font-size:10px">BLE · Nordic UART</text>
+      <path class="wire" d="M182,150 H294" marker-end="url(#arr5)"/><text class="proto" x="188" y="142" style="font-size:10px">POST /api/cmd</text>
+      <path class="wire" d="M182,248 H294" marker-end="url(#arr5)"/><text class="proto" x="188" y="240" style="font-size:10px">USB serial</text>
+      <rect class="box hot" x="296" y="16" width="250" height="268" rx="4"/>
+      <text x="310" y="42" font-size="14">ESP32 firmware v3</text>
+      <text class="sub" x="310" y="62" font-size="10">one text protocol on all 3 links</text>
+      <text x="310" y="98" font-size="12">handleCommand()</text>
+      <text x="310" y="126" font-size="12">outputs + timers</text>
+      <text x="310" y="154" font-size="12">sensors + automations</text>
+      <text x="310" y="182" font-size="12">weekly schedules</text>
+      <text x="310" y="210" font-size="12">serves the app over Wi-Fi</text>
+      <text x="310" y="238" font-size="12">settings in NVS flash</text>
+      <text class="sub" x="310" y="266" font-size="10">reply = whole state as JSON</text>
+      <path class="wire" d="M546,52 H580" marker-end="url(#arr5)"/>
+      <path class="wire" d="M580,150 H548" marker-end="url(#arr5)"/>
+      <path class="wire" d="M546,248 H580" marker-end="url(#arr5)"/>
+      <rect class="box" x="582" y="16" width="172" height="72" rx="4"/><text x="594" y="44" font-size="14">Relay module</text><text class="sub" x="594" y="66" font-size="10">GPIO 26 · 25 · 33 · 32</text>
+      <rect class="box" x="582" y="114" width="172" height="72" rx="4"/><text x="594" y="142" font-size="14">Up to 8 sensors</text><text class="sub" x="594" y="164" font-size="10">digital · ADC1 · 1-wire</text>
+      <rect class="box" x="582" y="212" width="172" height="72" rx="4"/><text x="594" y="240" font-size="14">Board LED</text><text class="sub" x="594" y="262" font-size="10">GPIO 2, for testing</text>
+    </svg>
+    <figcaption class="caption">The same one-line text commands (SET 0 ON, TIMER 1 900 OFF, SENRULE …) work over Bluetooth, Wi-Fi and USB. Every app command is answered with the whole state as one JSON line, so the app never gets out of step.</figcaption>
+  </figure>
+
+  <div class="sim-frame" style="aspect-ratio:4/5">
+    <iframe src="about:blank" data-src="esp32-simulator/index.html" title="Simulator of the ESP32 smart home controller" loading="lazy"></iframe>
+    <button type="button" class="sim-load">Load the ESP32 simulator</button>
+  </div>
+  <p class="caption">The phone in the simulator is the real app. It talks to a JavaScript port of the firmware: the same commands, automation rules, timers and schedules. Tap outputs in the app, move the sensor sliders, unplug a sensor, or type LIGHT ON into the serial monitor. <a href="esp32-simulator/" target="_blank" rel="noopener">Open full screen ↗</a> · <a href="https://haquemdnazmul.github.io/esp32-smart-home/" target="_blank" rel="noopener">The real app ↗</a> · <a href="https://haquemdnazmul.github.io/esp32-smart-home/install.html" target="_blank" rel="noopener">Firmware installer ↗</a></p>
+
+  <ul class="highlights">
+    <li><strong>One protocol, three links</strong><span>Bluetooth LE (Nordic UART service), HTTP and USB serial all feed the same command handler. I can test every feature from a serial monitor before the app has a button for it.</span></li>
+    <li><strong>iPhone and Android</strong><span>iPhones cannot use Classic Bluetooth, so the firmware uses Bluetooth LE. Safari has no Web Bluetooth, so on iPhone the app runs in the Bluefy browser; Android uses Chrome.</span></li>
+    <li><strong>The ESP32 serves its own app</strong><span>A secure https page on GitHub cannot call a plain http device on the home network. So the firmware carries a copy of the app and serves it at esp32home.local, and a script regenerates that copy whenever the app changes.</span></li>
+    <li><strong>Set up from the phone</strong><span>Names, icons, pins, relay logic, sensors, automations and schedules are stored in the ESP32's flash (NVS). The firmware checks every pin it is given: flash and boot-strap pins are refused, and analog sensors must use ADC1, because ADC2 does not work while Wi-Fi is on.</span></li>
+    <li><strong>Automations</strong><span>Each sensor can switch an output when its value crosses a limit, with hysteresis so it does not chatter, and can switch it back after a hold time, for example: motion turns the light on, and it goes off 60 seconds after the motion stops.</span></li>
+    <li><strong>Updates keep the settings</strong><span>The web installer flashes the bootloader, partition table and app as separate parts instead of one 4 MB image, so an update never erases the saved outputs, sensors, schedules or Wi-Fi.</span></li>
+    <li><strong>A build problem on my laptop</strong><span>The ESP32 linker failed because my Windows user folder name is in Korean. A junction did not help, so the build maps that folder to a drive letter (subst X:) before compiling.</span></li>
+  </ul>
+
+  <h3>Hardware</h3>
+  <div class="spec-wrap"><table class="spec">
+    <thead><tr><th>Part</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td>ESP32-WROOM-32 DevKit, 30 pins</td><td>Controller: Wi-Fi, Bluetooth LE, 4 MB flash</td></tr>
+      <tr><td>4-channel 5 V relay module</td><td>Switches the loads. Its inputs are active-LOW; the logic can be flipped per output in the app.</td></tr>
+      <tr><td>Screw-terminal adapter for the 30-pin ESP32</td><td>Wiring without soldering</td></tr>
+      <tr><td>3D-printed box, 84 × 69 × 64 mm</td><td>Holds the DevKit on its terminal board, with wire slots, a USB-C opening and wall tabs. Designed in Python.</td></tr>
+      <tr><td>Sensors (any mix, up to 8)</td><td>PIR, door reed, buttons, TTP223 touch, LDR, soil, gas, DHT11/DHT22, DS18B20, HC-SR04</td></tr>
+    </tbody>
+  </table></div>
+  <p class="caption">Tested on the real board over USB serial. The DHT, DS18B20 and HC-SR04 drivers are written but not yet tested with real parts.</p>
+
+  <h3>Default pin map</h3>
+  <div class="spec-wrap"><table class="spec">
+    <thead><tr><th>Output</th><th>GPIO</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Light</td><td>26</td><td>Relay IN1, ON when LOW</td></tr>
+      <tr><td>Fan</td><td>25</td><td>Relay IN2, ON when LOW</td></tr>
+      <tr><td>TV</td><td>33</td><td>Relay IN3, ON when LOW</td></tr>
+      <tr><td>Pump</td><td>32</td><td>Relay IN4, ON when LOW</td></tr>
+      <tr><td>Board LED</td><td>2</td><td>Blue LED on the DevKit, ON when HIGH</td></tr>
+    </tbody>
+  </table></div>
+  <p class="caption">Free output pins: 2, 4, 5, 13–19, 21–23, 25–27, 32, 33. Analog sensors: GPIO 32–36 and 39 (ADC1). GPIO 34–39 are inputs only.</p>
+
+  <figure class="photo" style="max-width:420px">
+    <img src="img/esp32-enclosure.png" alt="3D model of the two-part box: a blue base with vents and a wall tab, and an orange lid with standoffs for a small perfboard." loading="lazy">
+    <figcaption class="caption">The box, modelled in Python and printed without supports. The lid has standoffs for a 4 × 6 cm perfboard.</figcaption>
+  </figure>
+
+  <div class="links"><a class="btn" href="https://github.com/haquemdnazmul/esp32-smart-home" target="_blank" rel="noopener">Firmware, app and box on GitHub ↗</a><a class="btn" href="https://haquemdnazmul.github.io/esp32-smart-home/" target="_blank" rel="noopener">Open the real app ↗</a></div>
 </section>
 
 <section id="background" aria-labelledby="bg-h">

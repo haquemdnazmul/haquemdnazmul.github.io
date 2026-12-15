@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESP32 Smart Home Simulator</title>
+<style>
+:root{--bg:#eef0f2;--panel:#fff;--ink:#18212b;--muted:#5a6673;--line:#cfd5dc;--ok:#1e7b45;--warn:#b26a00;--bad:#b3372b;--acc:#2f6f9f;--amber:#d98a00;
+--pcb:#1d2b3a;--pcb-ink:#d7e2ec;--wire-off:#8a97a5;
+--mono:ui-monospace,Consolas,"Cascadia Mono",monospace;--sans:system-ui,"Segoe UI","Malgun Gothic","Nirmala UI",sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#12171d;--panel:#1a2129;--ink:#e6eaee;--muted:#98a4b0;--line:#2c3640;--acc:#6aa8d8;--amber:#f0a020;--wire-off:#4d5966;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12171d;--panel:#1a2129;--ink:#e6eaee;--muted:#98a4b0;--line:#2c3640;--acc:#6aa8d8;--amber:#f0a020;--wire-off:#4d5966;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);padding:50px 16px 40px;position:relative}
+.wrap{max-width:1320px;margin:0 auto;display:grid;gap:16px}
+h1{margin:0;font-size:1.6rem}h2{margin:0;font-size:.95rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+p{margin:0;max-width:85ch}.muted{color:var(--muted)}a{color:var(--acc)}
+.mono{font-family:var(--mono)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button.s{border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:6px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+button.s:hover{border-color:var(--amber)}
+button.s[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#18212b}
+button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.clock{margin-left:auto;font:13px var(--mono);color:var(--muted)}
+.clock b{color:var(--ink);font-weight:600}
+
+.main{display:grid;gap:16px;grid-template-columns:390px minmax(0,1fr);grid-template-areas:"phone bench" "phone serial"}
+@media (max-width:1099px){.main{grid-template-columns:minmax(0,360px) minmax(0,1fr);grid-template-areas:"bench bench" "phone serial"}}
+@media (max-width:759px){.main{grid-template-columns:minmax(0,1fr);grid-template-areas:"bench" "phone" "serial"}}
+.p-phone{grid-area:phone}.p-bench{grid-area:bench}.p-serial{grid-area:serial}
+
+/* phone */
+.phone{position:relative;align-self:center;width:100%;max-width:370px;height:740px;border-radius:38px;background:#0b0f14;padding:12px;box-shadow:0 0 0 2px #2b333d,0 10px 30px rgba(0,0,0,.25)}
+.phone iframe{width:100%;height:100%;border:0;border-radius:28px;background:#0e1116;display:block}
+.phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:110px;height:22px;background:#0b0f14;border-radius:0 0 14px 14px;z-index:2}
+.note{font-size:13px;color:var(--muted)}
+
+/* bench: sensors/outputs on both sides of the board, wires drawn over */
+.bench{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);gap:56px;align-items:start}
+.col{display:flex;flex-direction:column;gap:10px;min-width:0;position:relative;z-index:1}
+.boardbox{position:relative;z-index:1}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+#wires path{fill:none;stroke-width:2.2;stroke-linecap:round}
+@media (max-width:759px){.bench{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.boardbox{grid-column:1/-1;justify-self:center;width:190px}#wires{display:none}}
+@media (max-width:440px){.bench{grid-template-columns:minmax(0,1fr)}}
+
+.board svg{display:block;width:190px;height:auto}
+.board text{font-family:var(--mono)}
+.pin circle{stroke:#c9a227;stroke-width:1.5;fill:#2a3846}
+.pin.out circle{fill:#566576}
+.pin.in circle{stroke:#6aa8d8}
+.pin.hi circle{fill:#f0a020}
+.pin.used text{fill:#fff;font-weight:600}
+
+.dev{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);display:flex;flex-direction:column;gap:5px;min-width:0;transition:box-shadow .2s,border-color .2s}
+.dh{display:flex;align-items:center;gap:8px;min-width:0}
+.ico{font-size:22px;line-height:1;width:28px;text-align:center;flex:none}
+.dh .nm{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dh .pn{margin-left:auto;font:11.5px var(--mono);color:var(--muted);white-space:nowrap}
+.dev .sub{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.state{font:600 12px var(--mono);padding:1px 7px;border-radius:4px;background:var(--line)}
+.dev.on{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset,0 0 14px color-mix(in srgb,var(--amber) 35%,transparent)}
+.dev.on .state{background:var(--amber);color:#18212b}
+.dev.out.on.fan .ico{animation:spin 1s linear infinite}
+.dev.out.on.pump .ico{animation:bob .6s ease-in-out infinite alternate}
+.dev.out.on .ico{filter:drop-shadow(0 0 6px var(--amber))}
+.dev.out:not(.on) .ico{filter:grayscale(1);opacity:.55}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{to{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.dev .ico{animation:none!important}}
+.tmr{font:12px var(--mono);color:var(--warn)}
+.read{font:600 14px var(--mono)}
+.read.bad{color:var(--bad)}
+.rule{font-size:12px;color:var(--muted);border-left:3px solid var(--line);padding-left:6px}
+.rule.active{border-color:var(--ok);color:var(--ink)}
+.ctl{display:grid;gap:4px}
+.ctl label{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.ctl input[type=range]{width:100%;accent-color:var(--acc)}
+.ctl .chk{justify-content:flex-start;align-items:center}
+.dev.sen.trig{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+
+/* serial monitor */
+.p-serial{min-height:300px}
+#log{flex:1;min-height:240px;max-height:560px;overflow:auto;background:#0f1418;color:#cfe0ea;font:12.5px/1.45 var(--mono);padding:8px 10px;border-radius:6px;white-space:pre-wrap;word-break:break-word}
+#log .in{color:#f5c76a}#log .app{color:#7fb8e6}#log .rep{color:#6f8a9c}#log .io{color:#8fd19e}#log .sys{color:#e08a7f}#log .sim{color:#c8a8f0}
+.serin{display:flex;gap:8px}
+.serin input{flex:1;min-width:0;font:13px var(--mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit}
+.opts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}
+.opts label{display:flex;gap:5px;align-items:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header style="display:grid;gap:4px">
+  <h1>ESP32 Smart Home Simulator</h1>
+  <p class="muted">The phone on the left is the real Smart Home app. Instead of a real ESP32 it talks to a copy of the firmware running in this page: the same commands, automation rules, timers and schedules. Tap the outputs in the app, move the sensor sliders, or type commands into the serial monitor.</p>
+</header>
+
+<div class="panel">
+  <div class="row">
+    <button type="button" class="s" id="bReset" title="Press the EN button on the board">EN (reset)</button>
+    <button type="button" class="s" id="bDemo">Load the demo setup</button>
+    <button type="button" class="s" id="bErase">Erase flash (factory defaults)</button>
+    <button type="button" class="s" id="bJump">Jump to 5 s before the next schedule</button>
+    <span class="clock" data-noi18n>⏰ <b id="clk">--</b> · up <b id="upt">0 s</b></span>
+  </div>
+</div>
+
+<div class="main">
+  <section class="panel p-phone">
+    <h2>Phone app</h2>
+    <div class="phone"><div class="notch"></div><iframe id="app" title="Smart Home phone app connected to the simulated ESP32" src="about:blank"></iframe></div>
+    <p class="note">Same app as on the phone, connected as if over Wi-Fi. Try Edit, the ⏱ timers, Sensors, Schedules and the Pins tab.</p>
+  </section>
+
+  <section class="panel p-bench">
+    <h2>Board, wiring and the room</h2>
+    <div class="bench" id="bench">
+      <div class="col" id="colL"></div>
+      <div class="boardbox board" id="board" data-noi18n></div>
+      <div class="col" id="colR"></div>
+      <svg id="wires" aria-hidden="true"></svg>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--amber)"></i>Output pin HIGH</span>
+      <span><i style="background:var(--wire-off)"></i>Output pin LOW</span>
+      <span><i style="background:var(--ok)"></i>Sensor active</span>
+      <span><i style="background:var(--acc)"></i>Sensor idle</span>
+      <span>Relay boards switch ON when their input is LOW, so a relay output is ON at LOW.</span>
+    </div>
+  </section>
+
+  <section class="panel p-serial">
+    <h2>Serial monitor · USB · 115200 baud</h2>
+    <div id="log" data-noi18n role="log" aria-live="off"></div>
+    <form class="serin" id="serForm" autocomplete="off">
+      <input id="serIn" data-noi18n placeholder="e.g. STATUS, HELP, LIGHT ON, 2 OFF, ALL OFF" aria-label="Command to send over USB serial">
+      <button type="submit" class="s">Send</button>
+    </form>
+    <div class="row">
+      <button type="button" class="s q" data-c="STATUS">STATUS</button>
+      <button type="button" class="s q" data-c="HELP">HELP</button>
+      <button type="button" class="s q" data-c="LIGHT TOGGLE">LIGHT TOGGLE</button>
+      <button type="button" class="s q" data-c="ALL OFF">ALL OFF</button>
+      <button type="button" class="s" id="bClear">Clear</button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="oApp" checked>Show app commands</label>
+      <label><input type="checkbox" id="oGet">Show GET polls (every 2.5 s)</label>
+      <label><input type="checkbox" id="oIo" checked>Show pin changes</label>
+    </div>
+    <p class="note">Lines in white are what the firmware prints on USB. Coloured lines in [brackets] are added by the simulator so you can follow the app traffic and the pins.</p>
+  </section>
+</div>
+</div>
+
+<script src="sim-firmware.js"></script>
+<script>
+(function () {
+  'use strict';
+  var fw = window.ESP32Firmware, $ = function (id) { return document.getElementById(id); };
+  var T = function (s) { return window.simT ? window.simT(s) : s; };
+  var NVS_KEY = 'esp32sim-nvs-v1';
+
+  // ---------------- serial monitor ----------------
+  var log = $('log'), MAXL = 600;
+  function addLine(text, cls) {
+    var stick = log.scrollTop + log.clientHeight >= log.scrollHeight - 30;
+    var s = document.createElement('div');
+    if (cls) s.className = cls;
+    s.textContent = text.replace(/\n$/, '');
+    log.appendChild(s);
+    while (log.childNodes.length > MAXL) log.removeChild(log.firstChild);
+    if (stick) log.scrollTop = log.scrollHeight;
+  }
+  var serBuf = '';
+  function serial(text) {   // firmware Serial.print: split into lines
+    serBuf += text;
+    var n;
+    while ((n = serBuf.indexOf('\n')) >= 0) { addLine(serBuf.slice(0, n), ''); serBuf = serBuf.slice(n + 1); }
+  }
+  function trace(text, kind) {
+    if (kind === 'io' && !$('oIo').checked) return;
+    addLine('[' + (kind === 'io' ? 'pin' : 'sim') + '] ' + text, kind || 'sys');
+  }
+  $('serForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var c = $('serIn').value; $('serIn').value = '';
+    sendSerial(c);
+  });
+  function sendSerial(c) {
+    if (!c.trim()) return;
+    addLine('> ' + c, 'in');
+    var r = fw.command(c, 'usb');
+    if (r == null) { addLine('[sim] (no answer: the ESP32 is restarting)', 'sys'); return; }
+    if (r.length) serial(r.endsWith('\n') ? r : r + '\n');
+    dirty = true;
+  }
+  document.querySelectorAll('.q').forEach(function (b) { b.addEventListener('click', function () { sendSerial(b.dataset.c); }); });
+  $('bClear').addEventListener('click', function () { log.textContent = ''; });
+
+  // ---------------- link used by the app (app.html reads window.parent.ESP32_SIM) ----------------
+  window.ESP32_SIM = {
+    link: function () {
+      return {
+        kind: 'wifi',
+        label: function () { return 'Simulated ESP32'; },
+        send: function (cmd, timeout) {
+          var isGet = cmd === 'GET';
+          if ($('oApp').checked && (!isGet || $('oGet').checked)) addLine('[app → ESP32  POST /api/cmd] ' + (/^WIFIPASS /.test(cmd) ? 'WIFIPASS ********' : cmd), 'app');
+          return new Promise(function (resolve, reject) {
+            setTimeout(function () {
+              var r = fw.command(cmd, 'http');
+              if (r == null) { setTimeout(function () { reject(new Error('ESP32 did not answer')); }, 400); return; }
+              var d;
+              try { d = JSON.parse(r); } catch (e) { reject(new Error('Bad reply')); return; }
+              if ($('oApp').checked && (!isGet || $('oGet').checked))
+                addLine('[ESP32 → app] ' + (d.ok ? 'ok' : 'error') + (d.msg ? ' · ' + d.msg : '') + '  (' + (r.length / 1024).toFixed(1) + ' kB JSON)', 'rep');
+              dirty = true;
+              resolve(d);
+            }, 25 + Math.random() * 40);
+          });
+        },
+        close: function () {}
+      };
+    }
+  };
+
+  // ---------------- board drawing (ESP32 DevKit V1, 30 pins, antenna up) ----------------
+  var LEFT = [['EN', null], ['VP', 36], ['VN', 39], ['D34', 34], ['D35', 35], ['D32', 32], ['D33', 33], ['D25', 25], ['D26', 26], ['D27', 27], ['D14', 14], ['D12', 12], ['D13', 13], ['GND', null], ['VIN', null]];
+  var RIGHT = [['D23', 23], ['D22', 22], ['TX0', 1], ['RX0', 3], ['D21', 21], ['D19', 19], ['D18', 18], ['D5', 5], ['TX2', 17], ['RX2', 16], ['D4', 4], ['D2', 2], ['D15', 15], ['GND', null], ['3V3', null]];
+  var PIN_SIDE = {}, Y0 = 92, DY = 25;
+  function pinSvg(list, x, side) {
+    return list.map(function (p, i) {
+      var y = Y0 + i * DY, g = p[1];
+      if (g != null) PIN_SIDE[g] = side;
+      var tx = side === 'L' ? x + 13 : x - 13, anchor = side === 'L' ? 'start' : 'end';
+      return '<g class="pin" ' + (g != null ? 'id="pin' + g + '"' : '') + '><title>' + (g != null ? 'GPIO ' + g : p[0]) + '</title>' +
+        '<circle cx="' + x + '" cy="' + y + '" r="6"/><text x="' + tx + '" y="' + (y + 4) + '" font-size="11" fill="#b8c6d3" text-anchor="' + anchor + '">' + p[0] + '</text></g>';
+    }).join('');
+  }
+  $('board').innerHTML =
+    '<svg viewBox="0 0 190 500" role="img" aria-label="ESP32 DevKit V1 board with 30 pins">' +
+    '<rect x="4" y="4" width="182" height="470" rx="8" fill="#1d2b3a" stroke="#0e1720"/>' +
+    '<rect x="60" y="10" width="70" height="150" rx="3" fill="#b9c0c7" stroke="#8a939c"/>' +
+    '<rect x="60" y="10" width="70" height="30" fill="#2c3a48"/>' +
+    '<path d="M66 16h10v14h8v-14h8v14h8v-14h8v14h10" stroke="#c9a227" stroke-width="2" fill="none"/>' +
+    '<text x="95" y="82" font-size="11" font-weight="600" text-anchor="middle" fill="#2a333c">ESP32</text>' +
+    '<text x="95" y="96" font-size="8.5" text-anchor="middle" fill="#2a333c">WROOM-32</text>' +
+    '<text x="95" y="122" font-size="7" text-anchor="middle" fill="#4a545e">Wi-Fi · BLE</text>' +
+    '<text x="95" y="132" font-size="7" text-anchor="middle" fill="#4a545e">4 MB flash</text>' +
+    pinSvg(LEFT, 18, 'L') + pinSvg(RIGHT, 172, 'R') +
+    '<rect x="62" y="230" width="66" height="40" rx="3" fill="#0f1720" stroke="#33465a"/><text x="95" y="254" font-size="8" text-anchor="middle" fill="#8aa0b4">CP2102</text>' +
+    '<g id="ledPwr"><circle cx="62" cy="420" r="5" fill="#ff3b30"/><text x="72" y="424" font-size="8" fill="#b8c6d3">PWR</text></g>' +
+    '<g><circle id="ledBlue" cx="128" cy="420" r="5" fill="#1b2a44"/><text x="118" y="424" font-size="8" fill="#b8c6d3" text-anchor="end">IO2</text></g>' +
+    '<g id="btnEN" style="cursor:pointer"><title>EN: reset</title><rect x="30" y="440" width="26" height="18" rx="3" fill="#cfd6dd"/><text x="43" y="469" font-size="8" fill="#b8c6d3" text-anchor="middle">EN</text></g>' +
+    '<rect x="134" y="440" width="26" height="18" rx="3" fill="#cfd6dd"/><text x="147" y="469" font-size="8" fill="#b8c6d3" text-anchor="middle">BOOT</text>' +
+    '<rect x="76" y="458" width="38" height="28" rx="3" fill="#a9b2bb" stroke="#7d8790"/><text x="95" y="496" font-size="8" fill="#8a97a5" text-anchor="middle">USB</text>' +
+    '</svg>';
+  $('btnEN').addEventListener('click', function () { fw.reboot('Reset button'); });
+
+  // ---------------- devices around the board ----------------
+  var OICON = {light:'💡',lamp:'🛋️',led:'🔴',fan:'🌀',ac:'❄️',heater:'🔥',tv:'📺',speaker:'🔊',pump:'💧',plant:'🪴',plug:'🔌',power:'⚡',door:'🚪',lock:'🔒',garage:'🚗',bell:'🔔',camera:'📷',alarm:'🚨'};
+  var SICON = {motion:'🚶',door:'🚪',button:'🔘',ir:'🔦',flame:'🔥',rain:'🌧️',sound:'🔊',ttp223:'👆',vibration:'📳',tilt:'📐',float:'🛟',leak:'💦',hall:'🧲',digital:'🔌',
+    light:'☀️',soil:'🪴',gas:'💨',water:'🌊',pot:'🎛️',analog:'📈',dht11:'🌡️',dht22:'🌡️',ds18b20:'🌡️',ultrasonic:'📏'};
+  var ACTIVE_WORD = {motion:'Motion',door:'Door open',button:'Pressed',ir:'Obstacle',flame:'Flame',rain:'Rain',sound:'Sound',ttp223:'Touched',vibration:'Vibration',
+    tilt:'Tilted',float:'Float up',leak:'Water leak',hall:'Magnet near'};
+  var sig = '', dirty = true;
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  function configSig(st) {
+    return JSON.stringify([st.outs.map(function (o) { return [o.name, o.pin, o.inv, o.icon]; }),
+      st.sens.map(function (s) { return [s.name, s.type, s.kind, s.pin, s.pin2, s.inv]; })]);
+  }
+  function pinsLabel(s) { return s.type === 6 ? 'TRIG ' + s.pin + ' · ECHO ' + s.pin2 : 'GPIO ' + s.pin; }
+  function sensorControls(s, k) {
+    var w = fw.world(s.pin), t = fw.TYPE_NAMES[s.type], h = '';
+    function rng(id, lab, min, max, step, val, unit) {
+      return '<label for="' + id + '"><span>' + lab + '</span><span class="mono" data-noi18n id="' + id + 'v">' + val + unit + '</span></label>' +
+        '<input type="range" id="' + id + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '" data-pin="' + s.pin + '" data-unit="' + unit + '">';
+    }
+    var unplug = '<label class="chk"><input type="checkbox" data-pin="' + s.pin + '" data-f="plugged"' + (w.plugged ? '' : ' checked') + '> Unplugged (wire cut)</label>';
+    if (t === 'digital') {
+      h = '<div class="row"><button type="button" class="s" data-pin="' + s.pin + '" data-f="active" aria-pressed="' + w.active + '">' + (ACTIVE_WORD[s.kind] || 'Active') + '</button>' +
+        '<button type="button" class="s" data-pin="' + s.pin + '" data-f="pulse">Pulse 3 s</button></div>';
+    } else if (t === 'analog') h = rng('a' + k, 'Voltage on the pin', 0, 4095, 1, w.raw, '');
+    else if (t === 'dht11' || t === 'dht22') h = rng('t' + k, 'Temperature', t === 'dht11' ? 0 : -20, 50, 0.1, w.temp, ' °C') + rng('h' + k, 'Humidity', 5, 95, 0.5, w.hum, ' %') + unplug;
+    else if (t === 'ds18b20') h = rng('t' + k, 'Temperature', -20, 100, 0.1, w.temp, ' °C') + unplug;
+    else if (t === 'ultrasonic') h = rng('d' + k, 'Distance to the object', 2, 400, 1, w.dist, ' cm') + unplug;
+    return '<div class="ctl">' + h + '</div>';
+  }
+  function build(st) {
+    var L = [], R = [];
+    st.outs.forEach(function (o, i) { (PIN_SIDE[o.pin] === 'L' ? L : R).push({ y: yOf(o.pin), html: outCard(o, i) }); });
+    st.sens.forEach(function (s, k) { (PIN_SIDE[s.pin] === 'L' ? L : R).push({ y: yOf(s.pin), html: senCard(s, k) }); });
+    var by = function (a, b) { return a.y - b.y; };
+    $('colL').innerHTML = L.sort(by).map(function (x) { return x.html; }).join('');
+    $('colR').innerHTML = R.sort(by).map(function (x) { return x.html; }).join('');
+    document.querySelectorAll('.ctl input[type=range]').forEach(function (el) {
+      el.addEventListener('input', function () {
+        var w = fw.world(+el.dataset.pin), f = { a: 'raw', t: 'temp', h: 'hum', d: 'dist' }[el.id[0]];
+        w[f] = +el.value;
+        $(el.id + 'v').textContent = el.value + el.dataset.unit;
+      });
+    });
+    document.querySelectorAll('.ctl input[type=checkbox]').forEach(function (el) {
+      el.addEventListener('change', function () { fw.world(+el.dataset.pin).plugged = !el.checked; });
+    });
+    document.querySelectorAll('.ctl button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var w = fw.world(+b.dataset.pin);
+        if (b.dataset.f === 'active') w.active = !w.active;
+        else { w.active = true; clearTimeout(w.ph); w.ph = setTimeout(function () { w.active = false; }, 3000); }
+      });
+    });
+  }
+  function yOf(p) { var i = LEFT.findIndex(function (x) { return x[1] === p; }); if (i < 0) i = RIGHT.findIndex(function (x) { return x[1] === p; }); return i; }
+  function outCard(o, i) {
+    return '<div class="dev out ' + esc(o.icon) + '" id="o' + i + '" data-pins="' + o.pin + '">' +
+      '<div class="dh"><span class="ico">' + (OICON[o.icon] || '🔌') + '</span><b class="nm" data-noi18n>' + esc(o.name) + '</b><span class="pn" data-noi18n>GPIO ' + o.pin + '</span></div>' +
+      '<div class="sub"><span class="state" data-noi18n>OFF</span><span class="mono lvl" data-noi18n>LOW</span><span>' + (o.inv ? 'relay, ON when LOW' : 'direct, ON when HIGH') + '</span></div>' +
+      '<div class="tmr" hidden></div></div>';
+  }
+  function senCard(s, k) {
+    return '<div class="dev sen" id="s' + k + '" data-pins="' + s.pin + (s.type === 6 ? ',' + s.pin2 : '') + '">' +
+      '<div class="dh"><span class="ico">' + (SICON[s.kind] || '📡') + '</span><b class="nm" data-noi18n>' + esc(s.name) + '</b><span class="pn" data-noi18n>' + pinsLabel(s) + '</span></div>' +
+      '<div class="sub"><span class="mono" data-noi18n>' + fw.TYPE_NAMES[s.type] + '</span><span class="read"></span></div>' +
+      '<div class="rule" hidden></div>' + sensorControls(s, k) + '</div>';
+  }
+  function fmtLeft(s) { var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60, p = function (n) { return (n < 10 ? '0' : '') + n; }; return h ? h + ':' + p(m) + ':' + p(x) : m + ':' + p(x); }
+  function readingText(s, r) {
+    if (!r.ok) return null;
+    var f = function (v, d) { return (+v).toFixed(d); };
+    switch (s.type) {
+      case 1: return r.v ? 'ACTIVE · 1' : 'idle · 0';
+      case 2: return f(r.v, 1) + ' %  (raw ' + f(r.v2, 0) + ')';
+      case 3: case 4: return f(r.v, 1) + ' °C · ' + f(r.v2, 1) + ' %RH';
+      case 5: return f(r.v, 1) + ' °C';
+      case 6: return f(r.v, 1) + ' cm';
+    }
+    return String(r.v);
+  }
+  function ruleText(s, st) {
+    if (!s.ren || s.rout < 0 || !st.outs[s.rout]) return '';
+    var metric = s.rm ? 'humidity' : '';
+    return 'When ' + (metric ? metric + ' ' : '') + (s.rop ? 'below ' : 'above ') + (+s.rth).toFixed(1) + ' → ' + st.outs[s.rout].name + ' ' + (s.ract ? 'ON' : 'OFF') +
+      (s.rrev ? ', undo after ' + s.rhold + ' s' : '');
+  }
+
+  // ---------------- render loop ----------------
+  function render() {
+    var st = fw.snapshot(), now = st.up, sg = configSig(st);
+    if (sg !== sig) { sig = sg; build(st); }
+    // pins
+    document.querySelectorAll('.pin').forEach(function (g) { g.classList.remove('hi', 'out', 'in', 'used'); });
+    Object.keys(st.gpio).forEach(function (p) {
+      var g = $('pin' + p), io = st.gpio[p]; if (!g) return;
+      if (io.mode === 'OUTPUT') g.classList.add('out', 'used'); else if (io.mode !== 'INPUT') g.classList.add('in', 'used');
+      if (io.level && io.mode !== 'INPUT') g.classList.add('hi');
+      var owner = st.outs.find(function (o) { return o.pin === +p; }) || st.sens.find(function (s) { return s.pin === +p || (s.type === 6 && s.pin2 === +p); });
+      g.querySelector('title').textContent = 'GPIO ' + p + ' · ' + io.mode + ' · ' + (io.level ? 'HIGH' : 'LOW') + (owner ? ' · ' + owner.name : '');
+    });
+    $('ledBlue').setAttribute('fill', st.gpio[2] && st.gpio[2].mode === 'OUTPUT' && st.gpio[2].level ? '#3d8bff' : '#1b2a44');
+    $('ledBlue').style.filter = st.gpio[2] && st.gpio[2].mode === 'OUTPUT' && st.gpio[2].level ? 'drop-shadow(0 0 5px #3d8bff)' : '';
+    $('ledPwr').style.opacity = fw.running() ? 1 : 0.6;
+    // outputs
+    st.outs.forEach(function (o, i) {
+      var el = $('o' + i); if (!el) return;
+      var on = fw.running() && o.on, lv = st.gpio[o.pin] && st.gpio[o.pin].level;
+      el.classList.toggle('on', on);
+      setText(el.querySelector('.state'), on ? 'ON' : 'OFF');
+      setText(el.querySelector('.lvl'), lv ? 'HIGH' : 'LOW');
+      var t = el.querySelector('.tmr');
+      if (o.tEnd && o.tEnd > now) { t.hidden = false; setText(t, '⏱ ' + (o.tAct ? 'ON' : 'OFF') + ' in ' + fmtLeft(Math.ceil((o.tEnd - now) / 1000))); }
+      else t.hidden = true;
+    });
+    // sensors
+    st.sens.forEach(function (s, k) {
+      var el = $('s' + k); if (!el) return;
+      var r = st.srt[k] || {}, txt = readingText(s, r), rd = el.querySelector('.read');
+      if (txt) { rd.setAttribute('data-noi18n', ''); setText(rd, txt); rd.classList.remove('bad'); }
+      else { rd.removeAttribute('data-noi18n'); setText(rd, 'no reading'); rd.classList.add('bad'); }
+      var w = fw.world(s.pin);
+      el.classList.toggle('trig', s.type === 1 ? !!(r.ok && r.v) : !!r.cond);
+      var b = el.querySelector('button[data-f="active"]'); if (b) b.setAttribute('aria-pressed', String(!!w.active));
+      var ru = el.querySelector('.rule'), rt = ruleText(s, st);
+      ru.hidden = !rt; if (rt) setText(ru, rt);
+      ru.classList.toggle('active', !!r.cond);
+    });
+    drawWires(st);
+    // clock
+    var t = st.time;
+    $('clk').textContent = t ? t.y + '-' + p2(t.mo) + '-' + p2(t.d) + ' ' + p2(t.h) + ':' + p2(t.m) + ':' + p2(t.s) + ' (UTC' + (st.tz >= 0 ? '+' : '') + st.tz / 60 + ')' : 'clock not set';
+    $('upt').textContent = fw.running() ? fmtLeft(Math.floor(now / 1000)) : 'restarting…';
+  }
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function setText(el, v) { if (el._v !== v) { el._v = v; el.textContent = v; } }
+
+  function drawWires(st) {
+    var svg = $('wires'), box = $('bench').getBoundingClientRect();
+    if (getComputedStyle(svg).display === 'none') return;
+    var css = getComputedStyle(document.documentElement), amber = css.getPropertyValue('--amber'), off = css.getPropertyValue('--wire-off'),
+      ok = css.getPropertyValue('--ok'), acc = css.getPropertyValue('--acc');
+    var paths = '';
+    document.querySelectorAll('.dev').forEach(function (el) {
+      var cr = el.getBoundingClientRect(), isL = el.parentNode.id === 'colL';
+      el.dataset.pins.split(',').forEach(function (p, j) {
+        var g = $('pin' + p); if (!g) return;
+        var c = g.querySelector('circle').getBoundingClientRect();
+        var x1 = c.left + c.width / 2 - box.left, y1 = c.top + c.height / 2 - box.top;
+        var x2 = (isL ? cr.right : cr.left) - box.left, y2 = cr.top + 22 + j * 12 - box.top;
+        var io = st.gpio[p] || {}, col;
+        if (el.classList.contains('out')) col = io.level ? amber : off;
+        else col = el.classList.contains('trig') ? ok : acc;
+        var mx = (x1 + x2) / 2;
+        // a wire to a pin on the far side runs around the board's bottom edge... keep it simple: straight bezier
+        paths += '<path d="M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2 + '" stroke="' + col + '"/>' +
+          '<circle cx="' + x2 + '" cy="' + y2 + '" r="3" fill="' + col + '"/>';
+      });
+    });
+    svg.innerHTML = paths;
+  }
+
+  // ---------------- demo setup: sent to the firmware as ordinary commands ----------------
+  var DEMO = [
+    'SENSET new digital motion 23 -1 0 0 Hall motion',
+    'SENRULE 0 1 0 0 0.5 0 1 1 10',
+    'SENSET new analog light 34 -1 0 0 Daylight',
+    'SENRULE 1 1 0 1 20 4 1 1 0',
+    'SENSET new dht22 dht22 4 -1 0 0 Living room',
+    'SENRULE 2 1 0 0 30 1 1 1 0',
+    'SENSET new digital door 19 -1 0 1 Front door',
+    'SENSET new ultrasonic ultrasonic 5 18 0 0 Water tank',
+    'SENRULE 4 1 0 0 80 3 1 1 5',
+    'SCHSET new 1 2 19 0 62 1',
+    'SCHSET new 1 2 23 0 127 0'
+  ];
+  function loadDemo() {
+    var w = fw.world;
+    w(23).active = false; w(34).raw = 2600; w(4).temp = 24.5; w(4).hum = 55; w(19).active = false; w(5).dist = 60;
+    var bad = DEMO.map(function (c) { var r = JSON.parse(fw.command(c, 'demo')); return r.ok ? null : c + ' → ' + r.msg; }).filter(Boolean);
+    trace('Demo setup sent as ' + DEMO.length + ' commands (SENSET, SENRULE, SCHSET): 5 sensors with automations, 2 schedules for the TV' + (bad.length ? '. Errors: ' + bad.join('; ') : ''), 'sim');
+    dirty = true;
+  }
+
+  // ---------------- buttons ----------------
+  var afterBoot = null;
+  $('bReset').addEventListener('click', function () { fw.reboot('Reset button'); });
+  $('bErase').addEventListener('click', function () {
+    if (!confirm(T('Erase the simulated flash? Outputs go back to the 5 defaults, and all sensors, schedules and the Wi-Fi setting are removed.'))) return;
+    fw.erase(false);
+  });
+  $('bDemo').addEventListener('click', function () { afterBoot = loadDemo; fw.erase(true); });
+  $('bJump').addEventListener('click', function () {
+    if (!fw.jumpToNextSchedule()) alert(T('No active schedule, or the clock is not set yet.'));
+  });
+
+  // ---------------- start ----------------
+  var fresh = false, WORLD_KEY = 'esp32sim-world-v1';
+  try { fresh = !localStorage.getItem(NVS_KEY); } catch (e) {}
+  // the room (sensor sliders) is kept between visits too, so the board starts where it was left
+  try { if (!fresh) fw.loadWorld(JSON.parse(localStorage.getItem(WORLD_KEY) || 'null')); } catch (e) {}
+  setInterval(function () {
+    try { localStorage.setItem(WORLD_KEY, JSON.stringify(fw.worldAll(), function (k, v) { return k === 'ph' ? undefined : v; })); } catch (e) {}
+  }, 2000);
+  fw.start({
+    serial: serial, trace: trace,
+    change: function () { dirty = true; },
+    reboot: function (phase) {
+      if (phase === 'up') {
+        if (afterBoot) { var f = afterBoot; afterBoot = null; f(); }
+        $('app').contentWindow.location.reload();
+      }
+      sig = '';
+    }
+  });
+  if (fresh) loadDemo();
+  $('app').src = 'app.html';
+  setInterval(render, 150);
+  window.addEventListener('resize', render);
+  render();
+})();
+</script>
+<script src="i18n-dict.js"></script>
+<script src="../sim-i18n.js"></script>
+</body>
+</html>
