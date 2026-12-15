@@ -103,6 +103,9 @@ header.hero{padding-top:56px;display:flex;flex-direction:column;gap:18px;border-
 .photo-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .photo-row img{aspect-ratio:3/4;object-fit:cover}
 @media (max-width:560px){.photo-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.photo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.photo-pair img{aspect-ratio:4/3;object-fit:cover}
+@media (max-width:560px){.photo-pair{grid-template-columns:1fr}}
 .sim-frame{position:relative;width:100%;aspect-ratio:16/10;max-width:100%;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
 .sim-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .sim-load{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;font-family:var(--mono);font-size:.95rem;padding:14px 22px;border-radius:4px;border:2px solid var(--accent);background:var(--bg);color:var(--ink);cursor:pointer}
@@ -415,9 +418,21 @@ footer{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:
     <h2 id="esp32-h">ESP32 Smart Home Controller with a Phone App</h2>
     <div class="meta"><span><b>When</b> Dec 2026</span><span><b>Controller</b> ESP32-WROOM-32 DevKit</span><span><b>Links</b> Bluetooth LE · Wi-Fi · USB</span><span><b>App</b> web app, no install</span></div>
   </div>
-  <p>A phone controls lights, a fan, a TV and a water pump through an ESP32 and a relay board, over Bluetooth or Wi-Fi. Every output can be renamed, given an icon or moved to another pin from the app, and the ESP32 keeps the setup in its flash, so every phone sees the same buttons. Sensors can switch outputs by themselves, and outputs can run on timers and weekly schedules. I wrote the firmware, the phone app, a one-click firmware installer and a 3D-printed box.</p>
+  <p>A phone controls lights, a fan, a TV and a water pump through an ESP32 and a driver board, over Bluetooth or Wi-Fi. Every output can be renamed, given an icon or moved to another pin from the app, and the ESP32 keeps the setup in its flash, so every phone sees the same buttons. Sensors can switch outputs by themselves, and outputs can run on timers and weekly schedules. I wrote the firmware, the phone app, a one-click firmware installer and a 3D-printed box.</p>
+  <figure class="photo">
+    <div class="photo-pair">
+      <img src="img/esp32-board-wired.jpg" alt="The ESP32 DevKit on its screw-terminal adapter, wired to the hand-soldered 4 × 6 cm driver board with six TO-220 power transistors and six indicator LEDs. Two grey cables lead out to the loads." loading="lazy">
+      <img src="img/esp32-box-finished.jpg" alt="The closed box on the desk, with the USB cable entering through the opening in the end wall and the wall tab below it." loading="lazy">
+    </div>
+    <div class="photo-row">
+      <img src="img/esp32-box-assembly.jpg" alt="Assembly: the driver board on the lid standoffs above the ESP32, with the vents in the end wall." loading="lazy">
+      <img src="img/esp32-box-inside.jpg" alt="Top view inside the open box: the soldered side of the driver board, and the wires to the ESP32's screw terminals." loading="lazy">
+      <img src="img/esp32-box-powered.jpg" alt="The finished box from the side: the cables leave through the wire slot, and the ESP32's red power LED shows through it." loading="lazy">
+    </div>
+    <figcaption class="caption">The real build. The ESP32 sits on a screw-terminal adapter in the base, my hand-soldered driver board hangs under the lid on standoffs, and the cables leave through the side slots.</figcaption>
+  </figure>
   <figure class="diagram" style="margin:0">
-    <svg viewBox="0 0 760 300" role="img" aria-label="System overview: the phone app talks to the ESP32 firmware over Bluetooth LE or Wi-Fi, and a laptop over USB serial. The firmware drives a 4-channel relay module and the board LED, reads up to 8 sensors, and keeps its settings in flash.">
+    <svg viewBox="0 0 760 300" role="img" aria-label="System overview: the phone app talks to the ESP32 firmware over Bluetooth LE or Wi-Fi, and a laptop over USB serial. The firmware drives the output driver board and the board LED, reads up to 8 sensors, and keeps its settings in flash.">
       <defs><marker id="arr5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--wire)"/></marker></defs>
       <rect class="box" x="6" y="16" width="176" height="72" rx="4"/><text x="18" y="44" font-size="14">Phone app</text><text class="sub" x="18" y="66" font-size="10">GitHub Pages · Chrome / Bluefy</text>
       <rect class="box" x="6" y="114" width="176" height="72" rx="4"/><text x="18" y="142" font-size="14">Browser on Wi-Fi</text><text class="sub" x="18" y="164" font-size="10">esp32home.local</text>
@@ -438,7 +453,7 @@ footer{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:
       <path class="wire" d="M546,52 H580" marker-end="url(#arr5)"/>
       <path class="wire" d="M580,150 H548" marker-end="url(#arr5)"/>
       <path class="wire" d="M546,248 H580" marker-end="url(#arr5)"/>
-      <rect class="box" x="582" y="16" width="172" height="72" rx="4"/><text x="594" y="44" font-size="14">Relay module</text><text class="sub" x="594" y="66" font-size="10">GPIO 26 · 25 · 33 · 32</text>
+      <rect class="box" x="582" y="16" width="172" height="72" rx="4"/><text x="594" y="44" font-size="14">Driver board</text><text class="sub" x="594" y="66" font-size="10">GPIO 26 · 25 · 33 · 32</text>
       <rect class="box" x="582" y="114" width="172" height="72" rx="4"/><text x="594" y="142" font-size="14">Up to 8 sensors</text><text class="sub" x="594" y="164" font-size="10">digital · ADC1 · 1-wire</text>
       <rect class="box" x="582" y="212" width="172" height="72" rx="4"/><text x="594" y="240" font-size="14">Board LED</text><text class="sub" x="594" y="262" font-size="10">GPIO 2, for testing</text>
     </svg>
@@ -466,7 +481,7 @@ footer{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:
     <thead><tr><th>Part</th><th>Use</th></tr></thead>
     <tbody>
       <tr><td>ESP32-WROOM-32 DevKit, 30 pins</td><td>Controller: Wi-Fi, Bluetooth LE, 4 MB flash</td></tr>
-      <tr><td>4-channel 5 V relay module</td><td>Switches the loads. Its inputs are active-LOW; the logic can be flipped per output in the app.</td></tr>
+      <tr><td>Hand-soldered driver board, 4 × 6 cm</td><td>Six TO-220 power transistors with indicator LEDs switch the loads. The ON level can be set per output in the app, so a relay module works too.</td></tr>
       <tr><td>Screw-terminal adapter for the 30-pin ESP32</td><td>Wiring without soldering</td></tr>
       <tr><td>3D-printed box, 84 × 69 × 64 mm</td><td>Holds the DevKit on its terminal board, with wire slots, a USB-C opening and wall tabs. Designed in Python.</td></tr>
       <tr><td>Sensors (any mix, up to 8)</td><td>PIR, door reed, buttons, TTP223 touch, LDR, soil, gas, DHT11/DHT22, DS18B20, HC-SR04</td></tr>
@@ -486,11 +501,6 @@ footer{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:
     </tbody>
   </table></div>
   <p class="caption">Free output pins: 2, 4, 5, 13–19, 21–23, 25–27, 32, 33. Analog sensors: GPIO 32–36 and 39 (ADC1). GPIO 34–39 are inputs only.</p>
-
-  <figure class="photo" style="max-width:420px">
-    <img src="img/esp32-enclosure.png" alt="3D model of the two-part box: a blue base with vents and a wall tab, and an orange lid with standoffs for a small perfboard." loading="lazy">
-    <figcaption class="caption">The box, modelled in Python and printed without supports. The lid has standoffs for a 4 × 6 cm perfboard.</figcaption>
-  </figure>
 
   <div class="links"><a class="btn" href="https://github.com/haquemdnazmul/esp32-smart-home" target="_blank" rel="noopener">Firmware, app and box on GitHub ↗</a><a class="btn" href="https://haquemdnazmul.github.io/esp32-smart-home/" target="_blank" rel="noopener">Open the real app ↗</a></div>
 </section>

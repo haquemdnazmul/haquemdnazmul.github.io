@@ -352,12 +352,12 @@ window.PORTFOLIO_I18N = {
   'Dec 2026': ['2026년 12월', 'ডিসেম্বর ২০২৬'],
   'App': ['앱', 'অ্যাপ'],
   'web app, no install': ['웹 앱, 설치 불필요', 'ওয়েব অ্যাপ, ইনস্টল লাগে না'],
-  'A phone controls lights, a fan, a TV and a water pump through an ESP32 and a relay board, over Bluetooth or Wi-Fi. Every output can be renamed, given an icon or moved to another pin from the app, and the ESP32 keeps the setup in its flash, so every phone sees the same buttons. Sensors can switch outputs by themselves, and outputs can run on timers and weekly schedules. I wrote the firmware, the phone app, a one-click firmware installer and a 3D-printed box.':
-    ['휴대폰으로 ESP32와 릴레이 보드를 통해 조명, 선풍기, TV, 물 펌프를 Bluetooth 또는 Wi-Fi로 제어합니다. 모든 출력은 앱에서 이름, 아이콘, 핀을 바꿀 수 있고, ESP32가 설정을 플래시에 저장하므로 어느 휴대폰에서나 같은 버튼이 보입니다. 센서가 스스로 출력을 켜고 끌 수 있으며, 출력은 타이머와 주간 스케줄로도 동작합니다. 펌웨어, 휴대폰 앱, 원클릭 펌웨어 설치 페이지, 3D 프린팅 케이스를 직접 만들었습니다.',
-     'একটি ফোন ESP32 ও একটি রিলে বোর্ডের মাধ্যমে Bluetooth বা Wi-Fi দিয়ে লাইট, ফ্যান, টিভি ও পানির পাম্প নিয়ন্ত্রণ করে। অ্যাপ থেকে প্রতিটি আউটপুটের নাম, আইকন বা পিন বদলানো যায়, আর ESP32 সেটআপটি তার ফ্ল্যাশে রাখে, তাই প্রতিটি ফোনে একই বোতাম দেখা যায়। সেন্সর নিজে থেকেই আউটপুট চালু-বন্ধ করতে পারে, আর আউটপুট টাইমার ও সাপ্তাহিক শিডিউলেও চলে। ফার্মওয়্যার, ফোন অ্যাপ, এক-ক্লিকের ফার্মওয়্যার ইনস্টলার ও একটি 3D-প্রিন্টেড বাক্স আমি নিজে তৈরি করেছি।'],
-  'System overview: the phone app talks to the ESP32 firmware over Bluetooth LE or Wi-Fi, and a laptop over USB serial. The firmware drives a 4-channel relay module and the board LED, reads up to 8 sensors, and keeps its settings in flash.':
-    ['시스템 구성: 휴대폰 앱은 Bluetooth LE 또는 Wi-Fi로, 노트북은 USB 시리얼로 ESP32 펌웨어와 통신합니다. 펌웨어는 4채널 릴레이 모듈과 보드 LED를 구동하고, 센서를 최대 8개 읽으며, 설정을 플래시에 저장합니다.',
-     'সিস্টেমের রূপরেখা: ফোন অ্যাপ Bluetooth LE বা Wi-Fi দিয়ে, আর ল্যাপটপ USB সিরিয়াল দিয়ে ESP32 ফার্মওয়্যারের সাথে কথা বলে। ফার্মওয়্যার একটি ৪-চ্যানেল রিলে মডিউল ও বোর্ডের LED চালায়, সর্বোচ্চ ৮টি সেন্সর পড়ে এবং সেটিং ফ্ল্যাশে রাখে।'],
+  'A phone controls lights, a fan, a TV and a water pump through an ESP32 and a driver board, over Bluetooth or Wi-Fi. Every output can be renamed, given an icon or moved to another pin from the app, and the ESP32 keeps the setup in its flash, so every phone sees the same buttons. Sensors can switch outputs by themselves, and outputs can run on timers and weekly schedules. I wrote the firmware, the phone app, a one-click firmware installer and a 3D-printed box.':
+    ['휴대폰으로 ESP32와 드라이버 보드를 통해 조명, 선풍기, TV, 물 펌프를 Bluetooth 또는 Wi-Fi로 제어합니다. 모든 출력은 앱에서 이름, 아이콘, 핀을 바꿀 수 있고, ESP32가 설정을 플래시에 저장하므로 어느 휴대폰에서나 같은 버튼이 보입니다. 센서가 스스로 출력을 켜고 끌 수 있으며, 출력은 타이머와 주간 스케줄로도 동작합니다. 펌웨어, 휴대폰 앱, 원클릭 펌웨어 설치 페이지, 3D 프린팅 케이스를 직접 만들었습니다.',
+     'একটি ফোন ESP32 ও একটি ড্রাইভার বোর্ডের মাধ্যমে Bluetooth বা Wi-Fi দিয়ে লাইট, ফ্যান, টিভি ও পানির পাম্প নিয়ন্ত্রণ করে। অ্যাপ থেকে প্রতিটি আউটপুটের নাম, আইকন বা পিন বদলানো যায়, আর ESP32 সেটআপটি তার ফ্ল্যাশে রাখে, তাই প্রতিটি ফোনে একই বোতাম দেখা যায়। সেন্সর নিজে থেকেই আউটপুট চালু-বন্ধ করতে পারে, আর আউটপুট টাইমার ও সাপ্তাহিক শিডিউলেও চলে। ফার্মওয়্যার, ফোন অ্যাপ, এক-ক্লিকের ফার্মওয়্যার ইনস্টলার ও একটি 3D-প্রিন্টেড বাক্স আমি নিজে তৈরি করেছি।'],
+  'System overview: the phone app talks to the ESP32 firmware over Bluetooth LE or Wi-Fi, and a laptop over USB serial. The firmware drives the output driver board and the board LED, reads up to 8 sensors, and keeps its settings in flash.':
+    ['시스템 구성: 휴대폰 앱은 Bluetooth LE 또는 Wi-Fi로, 노트북은 USB 시리얼로 ESP32 펌웨어와 통신합니다. 펌웨어는 출력 드라이버 보드와 보드 LED를 구동하고, 센서를 최대 8개 읽으며, 설정을 플래시에 저장합니다.',
+     'সিস্টেমের রূপরেখা: ফোন অ্যাপ Bluetooth LE বা Wi-Fi দিয়ে, আর ল্যাপটপ USB সিরিয়াল দিয়ে ESP32 ফার্মওয়্যারের সাথে কথা বলে। ফার্মওয়্যার আউটপুট ড্রাইভার বোর্ড ও বোর্ডের LED চালায়, সর্বোচ্চ ৮টি সেন্সর পড়ে এবং সেটিং ফ্ল্যাশে রাখে।'],
   'Phone app': ['휴대폰 앱', 'ফোন অ্যাপ'],
   'Browser on Wi-Fi': ['Wi-Fi의 브라우저', 'Wi-Fi-তে ব্রাউজার'],
   'Laptop': ['노트북', 'ল্যাপটপ'],
@@ -371,7 +371,7 @@ window.PORTFOLIO_I18N = {
   'serves the app over Wi-Fi': ['Wi-Fi로 앱 제공', 'Wi-Fi-তে অ্যাপ পরিবেশন'],
   'settings in NVS flash': ['설정은 NVS 플래시에', 'সেটিং NVS ফ্ল্যাশে'],
   'reply = whole state as JSON': ['응답 = 전체 상태 JSON', 'উত্তর = পুরো অবস্থা JSON-এ'],
-  'Relay module': ['릴레이 모듈', 'রিলে মডিউল'],
+  'Driver board': ['드라이버 보드', 'ড্রাইভার বোর্ড'],
   'Up to 8 sensors': ['센서 최대 8개', 'সর্বোচ্চ ৮টি সেন্সর'],
   'Board LED': ['보드 LED', 'বোর্ডের LED'],
   'GPIO 2, for testing': ['GPIO 2, 테스트용', 'GPIO 2, পরীক্ষার জন্য'],
@@ -418,9 +418,9 @@ window.PORTFOLIO_I18N = {
   'Use': ['용도', 'ব্যবহার'],
   'ESP32-WROOM-32 DevKit, 30 pins': ['ESP32-WROOM-32 DevKit, 30핀', 'ESP32-WROOM-32 DevKit, ৩০ পিন'],
   'Controller: Wi-Fi, Bluetooth LE, 4 MB flash': ['컨트롤러: Wi-Fi, Bluetooth LE, 4 MB 플래시', 'কন্ট্রোলার: Wi-Fi, Bluetooth LE, 4 MB ফ্ল্যাশ'],
-  '4-channel 5 V relay module': ['4채널 5 V 릴레이 모듈', '৪-চ্যানেল 5 V রিলে মডিউল'],
-  'Switches the loads. Its inputs are active-LOW; the logic can be flipped per output in the app.':
-    ['부하를 켜고 끕니다. 입력은 LOW에서 동작하며, 앱에서 출력마다 논리를 반대로 바꿀 수 있습니다.', 'লোড চালু-বন্ধ করে। এর ইনপুট LOW-তে সক্রিয়; অ্যাপে প্রতিটি আউটপুটের লজিক উল্টে দেওয়া যায়।'],
+  'Hand-soldered driver board, 4 × 6 cm': ['직접 납땜한 드라이버 보드, 4 × 6 cm', 'নিজে সোল্ডার করা ড্রাইভার বোর্ড, 4 × 6 cm'],
+  'Six TO-220 power transistors with indicator LEDs switch the loads. The ON level can be set per output in the app, so a relay module works too.':
+    ['TO-220 전력 트랜지스터 6개와 표시 LED가 부하를 켜고 끕니다. 앱에서 출력마다 ON 레벨을 정할 수 있어 릴레이 모듈도 쓸 수 있습니다.', 'ছয়টি TO-220 পাওয়ার ট্রানজিস্টর ও ইন্ডিকেটর LED লোড চালু-বন্ধ করে। অ্যাপে প্রতিটি আউটপুটের ON লেভেল ঠিক করা যায়, তাই রিলে মডিউলও চলে।'],
   'Screw-terminal adapter for the 30-pin ESP32': ['30핀 ESP32용 나사 단자 어댑터', '৩০-পিন ESP32-এর স্ক্রু-টার্মিনাল অ্যাডাপ্টার'],
   'Wiring without soldering': ['납땜 없이 배선', 'সোল্ডার ছাড়াই তার সংযোগ'],
   '3D-printed box, 84 × 69 × 64 mm': ['3D 프린팅 케이스, 84 × 69 × 64 mm', '3D-প্রিন্টেড বাক্স, 84 × 69 × 64 mm'],
@@ -440,10 +440,20 @@ window.PORTFOLIO_I18N = {
   'Blue LED on the DevKit, ON when HIGH': ['DevKit의 파란 LED, HIGH일 때 ON', 'DevKit-এর নীল LED, HIGH হলে ON'],
   'Free output pins: 2, 4, 5, 13–19, 21–23, 25–27, 32, 33. Analog sensors: GPIO 32–36 and 39 (ADC1). GPIO 34–39 are inputs only.':
     ['출력으로 쓸 수 있는 핀: 2, 4, 5, 13–19, 21–23, 25–27, 32, 33. 아날로그 센서: GPIO 32–36, 39 (ADC1). GPIO 34–39는 입력 전용입니다.', 'আউটপুটের জন্য খালি পিন: 2, 4, 5, 13–19, 21–23, 25–27, 32, 33। অ্যানালগ সেন্সর: GPIO 32–36 ও 39 (ADC1)। GPIO 34–39 শুধু ইনপুট।'],
-  '3D model of the two-part box: a blue base with vents and a wall tab, and an orange lid with standoffs for a small perfboard.':
-    ['두 부분으로 된 케이스의 3D 모델: 통풍구와 벽 고정 탭이 있는 파란색 본체, 작은 만능기판용 스탠드오프가 있는 주황색 뚜껑.', 'দুই অংশের বাক্সের 3D মডেল: ভেন্ট ও দেয়ালের ট্যাবসহ নীল বেস, আর ছোট পারফবোর্ডের স্ট্যান্ডঅফসহ কমলা ঢাকনা।'],
-  'The box, modelled in Python and printed without supports. The lid has standoffs for a 4 × 6 cm perfboard.':
-    ['Python으로 모델링하고 서포트 없이 출력한 케이스. 뚜껑에는 4 × 6 cm 만능기판용 스탠드오프가 있습니다.', 'Python দিয়ে মডেল করা, সাপোর্ট ছাড়াই প্রিন্ট করা বাক্স। ঢাকনায় 4 × 6 cm পারফবোর্ডের জন্য স্ট্যান্ডঅফ আছে।'],
+  'The ESP32 DevKit on its screw-terminal adapter, wired to the hand-soldered 4 × 6 cm driver board with six TO-220 power transistors and six indicator LEDs. Two grey cables lead out to the loads.':
+    ['나사 단자 어댑터에 꽂은 ESP32 DevKit을, TO-220 전력 트랜지스터 6개와 표시 LED 6개가 있는 직접 납땜한 4 × 6 cm 드라이버 보드에 배선한 모습. 회색 케이블 2개가 부하로 나갑니다.',
+     'স্ক্রু-টার্মিনাল অ্যাডাপ্টারে বসানো ESP32 DevKit, ছয়টি TO-220 পাওয়ার ট্রানজিস্টর ও ছয়টি ইন্ডিকেটর LED-সহ নিজে সোল্ডার করা 4 × 6 cm ড্রাইভার বোর্ডের সাথে যুক্ত। দুটি ধূসর কেবল লোডের দিকে যায়।'],
+  'The closed box on the desk, with the USB cable entering through the opening in the end wall and the wall tab below it.':
+    ['책상 위의 닫힌 케이스. USB 케이블이 끝면의 구멍으로 들어가고, 그 아래에 벽 고정 탭이 있습니다.', 'ডেস্কের উপর বন্ধ বাক্স: শেষ দেয়ালের ছিদ্র দিয়ে USB কেবল ঢুকেছে, তার নিচে দেয়ালে লাগানোর ট্যাব।'],
+  'Assembly: the driver board on the lid standoffs above the ESP32, with the vents in the end wall.':
+    ['조립 중: ESP32 위 뚜껑 스탠드오프에 붙인 드라이버 보드와 끝면의 통풍구.', 'সংযোজন: ESP32-এর উপরে ঢাকনার স্ট্যান্ডঅফে ড্রাইভার বোর্ড, আর শেষ দেয়ালে ভেন্ট।'],
+  "Top view inside the open box: the soldered side of the driver board, and the wires to the ESP32's screw terminals.":
+    ['열린 케이스 안을 위에서 본 모습: 드라이버 보드의 납땜 면과 ESP32 나사 단자로 가는 배선.', 'খোলা বাক্সের ভেতরের উপরের দৃশ্য: ড্রাইভার বোর্ডের সোল্ডার করা দিক, আর ESP32-এর স্ক্রু টার্মিনালে যাওয়া তার।'],
+  "The finished box from the side: the cables leave through the wire slot, and the ESP32's red power LED shows through it.":
+    ['옆에서 본 완성된 케이스: 케이블이 배선 슬롯으로 나오고, 그 사이로 ESP32의 빨간 전원 LED가 보입니다.', 'পাশ থেকে সম্পূর্ণ বাক্স: তারের খাঁজ দিয়ে কেবল বেরিয়েছে, আর তার ভেতর দিয়ে ESP32-এর লাল পাওয়ার LED দেখা যায়।'],
+  'The real build. The ESP32 sits on a screw-terminal adapter in the base, my hand-soldered driver board hangs under the lid on standoffs, and the cables leave through the side slots.':
+    ['실제 제작물. ESP32는 본체 안의 나사 단자 어댑터에 꽂혀 있고, 직접 납땜한 드라이버 보드는 뚜껑 아래 스탠드오프에 매달려 있으며, 케이블은 옆면 슬롯으로 나갑니다.',
+     'আসল তৈরি জিনিস। ESP32 বেসের ভেতরে স্ক্রু-টার্মিনাল অ্যাডাপ্টারে বসানো, নিজে সোল্ডার করা ড্রাইভার বোর্ড ঢাকনার নিচে স্ট্যান্ডঅফে ঝুলানো, আর কেবলগুলো পাশের খাঁজ দিয়ে বেরোয়।'],
   'Firmware, app and box on GitHub ↗': ['GitHub의 펌웨어, 앱, 케이스 ↗', 'GitHub-এ ফার্মওয়্যার, অ্যাপ ও বাক্স ↗'],
   'Open the real app ↗': ['실제 앱 열기 ↗', 'আসল অ্যাপ খুলুন ↗'],
 
