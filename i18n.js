@@ -144,6 +144,7 @@ window.PORTFOLIO_I18N = {
   'Load the Motion-X demo': ['Motion-X 데모 불러오기', 'Motion-X ডেমো লোড করুন'],
   'Open the demo full screen ↗': ['데모를 전체 화면으로 열기 ↗', 'ডেমো পূর্ণ স্ক্রিনে খুলুন ↗'],
   'Motion-X Studio web demo': ['Motion-X Studio 웹 데모', 'Motion-X Studio ওয়েব ডেমো'],
+  'Results on the real machine: after learning, 87 %, 96 % and 100 % of picks succeeded on stack layers 1, 2 and 3, and automatic calibration reached an average error of 1.0 mm.': ['실제 설비 결과: 학습 후 적층 1, 2, 3단에서 집기 성공률 87 %, 96 %, 100 %를 달성했고, 자동 보정의 평균 오차는 1.0 mm였습니다.', 'আসল মেশিনে ফলাফল: শেখার পর স্তূপের ১, ২ ও ৩ নম্বর স্তরে তোলার সাফল্য ছিল ৮৭ %, ৯৬ % ও ১০০ %, আর স্বয়ংক্রিয় ক্যালিব্রেশনের গড় ত্রুটি ছিল ১.০ মিমি।'],
   'Screen': ['화면', 'স্ক্রিন'],
   'What it does': ['기능', 'কী করে'],
   'Face login': ['얼굴 인식 로그인', 'ফেস লগইন'],
