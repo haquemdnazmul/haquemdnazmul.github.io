@@ -276,6 +276,13 @@ footer{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:
     </div>
     <figcaption class="caption">Left: the Users screen, where an Admin adds or re-scans face IDs and sets roles; the face model retrains after every change (teammates' names blurred). Right: the log, showing auto-lock, face login, the PLC bits M00950 and M0002E following the login, and the PLC link reconnecting by itself.</figcaption>
   </figure>
+  <h3 style="margin-top:26px">Try Motion-X in your browser</h3>
+  <p>A web version of the Motion-X operator app, driving a 3D Mirobot cell. Press START, or set a block count and press START on the HMI panel: the simulated D455 finds the top block, the robot picks it and puts it on the load cell, and the PLC's gantry takes it away by weight. Missed picks teach the pick height on the Learning page, Calibration runs the 36-point routine, and Lock shows the face-login screen. Everything runs in the browser; no camera is used.</p>
+  <div class="sim-frame">
+    <iframe src="about:blank" data-src="motionx-demo/index.html" title="Motion-X Studio web demo" loading="lazy"></iframe>
+    <button type="button" class="sim-load">Load the Motion-X demo</button>
+  </div>
+  <div class="links" style="margin-bottom:22px"><a class="btn" href="motionx-demo/index.html" target="_blank" rel="noopener">Open the demo full screen ↗</a></div>
   <div class="spec-wrap">
     <table class="spec">
       <thead><tr><th>Screen</th><th>What it does</th></tr></thead>
@@ -590,7 +597,7 @@ document.querySelectorAll('.sim-load').forEach(function (btn) {
   });
 });
 </script>
-<script src="i18n.js?v=20261218f"></script>
+<script src="i18n.js?v=20261218g"></script>
 <script>
 // Language switcher: every text node and label is looked up by its English wording in i18n.js.
 (function () {

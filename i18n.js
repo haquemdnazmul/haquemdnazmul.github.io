@@ -137,6 +137,13 @@ window.PORTFOLIO_I18N = {
   'Left: the Users screen, where an Admin adds or re-scans face IDs and sets roles; the face model retrains after every change (teammates\' names blurred). Right: the log, showing auto-lock, face login, the PLC bits M00950 and M0002E following the login, and the PLC link reconnecting by itself.': [
     '왼쪽: 사용자 화면. 관리자가 얼굴 ID를 등록하거나 다시 스캔하고 권한을 정하며, 변경할 때마다 얼굴 모델이 다시 학습됩니다(팀원 이름은 흐리게 처리). 오른쪽: 기록 화면으로, 자동 잠금, 얼굴 로그인, 로그인에 따라 바뀌는 PLC 비트 M00950·M0002E, 스스로 다시 연결되는 PLC 통신을 보여 줍니다.',
     'বাঁয়ে: ব্যবহারকারী স্ক্রিন, যেখানে অ্যাডমিন ফেস আইডি যোগ বা আবার স্ক্যান করেন এবং ভূমিকা ঠিক করেন; প্রতিটি পরিবর্তনের পর ফেস মডেল আবার শেখে (সহকর্মীদের নাম ঝাপসা)। ডানে: লগ, যেখানে স্বয়ংক্রিয় লক, ফেস লগইন, লগইনের সাথে বদলানো PLC বিট M00950 ও M0002E, আর নিজে থেকে আবার সংযুক্ত হওয়া PLC লিংক দেখা যায়।'],
+  'Try Motion-X in your browser': ['브라우저에서 Motion-X 체험하기', 'ব্রাউজারে Motion-X চালিয়ে দেখুন'],
+  "A web version of the Motion-X operator app, driving a 3D Mirobot cell. Press START, or set a block count and press START on the HMI panel: the simulated D455 finds the top block, the robot picks it and puts it on the load cell, and the PLC's gantry takes it away by weight. Missed picks teach the pick height on the Learning page, Calibration runs the 36-point routine, and Lock shows the face-login screen. Everything runs in the browser; no camera is used.": [
+    'Motion-X 운영 프로그램의 웹 버전으로, 3D Mirobot 설비를 움직입니다. START를 누르거나 블록 수를 정하고 HMI 패널의 START를 누르세요. 시뮬레이션 D455가 맨 위 블록을 찾고, 로봇이 집어 로드셀에 올리면, PLC의 갠트리가 무게에 따라 가져갑니다. 집기에 실패하면 학습 페이지에서 집는 높이를 학습하고, 보정은 36개 지점 루틴을 실행하며, 잠금은 얼굴 로그인 화면을 보여 줍니다. 모두 브라우저에서 동작하며 카메라는 사용하지 않습니다.',
+    'Motion-X অপারেটর অ্যাপের একটি ওয়েব সংস্করণ, যা একটি 3D Mirobot সেল চালায়। START চাপুন, অথবা ব্লকের সংখ্যা ঠিক করে HMI প্যানেলে START চাপুন: সিমুলেটেড D455 সবচেয়ে উপরের ব্লক খুঁজে নেয়, রোবট সেটি তুলে লোড সেলে রাখে, আর PLC-এর গ্যান্ট্রি ওজন অনুযায়ী সেটি নিয়ে যায়। মিস হলে লার্নিং পেজে তোলার উচ্চতা শেখে, ক্যালিব্রেশন ৩৬-বিন্দুর রুটিন চালায়, আর লক ফেস-লগইন স্ক্রিন দেখায়। সবকিছু ব্রাউজারেই চলে; কোনো ক্যামেরা ব্যবহার হয় না।'],
+  'Load the Motion-X demo': ['Motion-X 데모 불러오기', 'Motion-X ডেমো লোড করুন'],
+  'Open the demo full screen ↗': ['데모를 전체 화면으로 열기 ↗', 'ডেমো পূর্ণ স্ক্রিনে খুলুন ↗'],
+  'Motion-X Studio web demo': ['Motion-X Studio 웹 데모', 'Motion-X Studio ওয়েব ডেমো'],
   'Screen': ['화면', 'স্ক্রিন'],
   'What it does': ['기능', 'কী করে'],
   'Face login': ['얼굴 인식 로그인', 'ফেস লগইন'],

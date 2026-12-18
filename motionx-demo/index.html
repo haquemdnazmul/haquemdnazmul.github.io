@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion-X Studio · Web Demo</title>
+<style>
+:root{--bg:#f3f6fb;--surface:#fff;--text:#1e293b;--mute:#64748b;--line:#e2e8f0;--purple:#7c3aed;--blue:#2563eb;--cyan:#06b6d4;--green:#16a34a;--orange:#f97316;--red:#e11d48;--pink:#db2777;--slate:#94a3b8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:"Malgun Gothic","Segoe UI",system-ui,sans-serif;font-size:13px}
+button{font:inherit;cursor:pointer;border:0}
+[hidden]{display:none!important}
+.app{display:grid;grid-template-rows:auto 1fr auto;height:100vh;min-height:520px}
+header{display:flex;align-items:center;gap:14px;padding:10px 18px;color:#fff;background:linear-gradient(90deg,#7c3aed,#4f46e5 35%,#2563eb 65%,#06b6d4)}
+.logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#06b6d4);display:grid;place-items:center;font-weight:800;font-size:22px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.brand b{display:block;font-size:21px;letter-spacing:.3px}
+.brand small{opacity:.85;font-size:10.5px}
+.badge{padding:6px 12px;border-radius:3px;font-weight:700;font-size:12px}
+.b-run{background:#16a34a}.b-stop{background:#e11d48}.b-wait{background:#f59e0b;color:#1e293b}.b-demo{background:#fde68a;color:#78350f}
+.hspace{flex:1}
+.user{background:rgba(255,255,255,.14);padding:6px 12px;font-weight:700;font-size:12px}
+.hbtn{padding:7px 14px;font-weight:700;font-size:12px;background:#1e1b4b;color:#fff}
+.main{display:grid;grid-template-columns:160px 1fr;min-height:0}
+nav{background:var(--surface);border-right:1px solid var(--line);padding-top:16px}
+nav button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 22px;background:none;color:var(--text);font-size:14px;text-align:left;border-left:3px solid transparent}
+nav button i{width:10px;height:10px;border-radius:50%;display:inline-block}
+nav button.on{background:#eef2ff;color:var(--blue);border-left-color:var(--blue);font-weight:700}
+.page{padding:14px 16px;overflow:auto;min-height:0}
+.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 270px;grid-template-rows:minmax(260px,1fr) auto auto;gap:12px;height:100%}
+.panel{background:var(--surface);border-top:3px solid var(--blue);box-shadow:0 1px 3px rgba(15,23,42,.08);padding:8px 10px;display:flex;flex-direction:column;min-height:0;position:relative}
+.panel h4{margin:0 0 6px;font-size:10.5px;letter-spacing:.5px;color:var(--blue);text-transform:uppercase}
+.p-purple{border-top-color:var(--purple)}.p-purple h4{color:var(--purple)}
+.p-green{border-top-color:var(--green)}.p-green h4{color:var(--green)}
+.p-orange{border-top-color:var(--orange)}.p-orange h4{color:var(--orange)}
+.p-pink{border-top-color:var(--pink)}.p-pink h4{color:var(--pink)}
+.p-cyan{border-top-color:var(--cyan)}.p-cyan h4{color:var(--cyan)}
+.view{flex:1;min-height:0;position:relative;background:#0f172a;overflow:hidden}
+.view canvas{display:block;width:100%;height:100%}
+#vision{position:absolute;inset:0}
+#visionOv{position:absolute;inset:0;pointer-events:none}
+.simtag{position:absolute;top:8px;right:8px;background:#16a34a;color:#fff;font-size:10.5px;font-weight:700;padding:4px 8px}
+.joints{display:flex;justify-content:space-between;font:12px Consolas,monospace;color:#334155;padding:6px 4px 0}
+.joints b{color:var(--purple);font-weight:400;margin-right:6px}
+.right{grid-column:3;grid-row:1/4;display:flex;flex-direction:column;gap:10px;min-height:0}
+.state{font-size:15px;font-weight:700;line-height:1.35}
+.hmi{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;align-items:center;text-align:center;font-size:10.5px;color:var(--mute)}
+.hmi big{display:block;font-size:22px;color:var(--blue);font-weight:700}
+.hmibtn{background:#475569;color:#fff;font-weight:800;padding:8px 10px;font-size:12px}
+.hmibtn.on{background:#16a34a}
+.qty{width:54px;font:700 18px inherit;text-align:center;color:var(--blue);border:1px solid var(--line);padding:2px}
+.weight{display:flex;align-items:baseline;gap:6px}
+.weight big{font-size:40px;font-weight:800}
+.chip{margin-left:auto;font-size:11px;font-weight:700;color:#fff;background:#16a34a;padding:5px 9px}
+.chip.busy{background:#f97316}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:11px;color:var(--mute)}
+.counts big{display:block;font-size:27px;font-weight:800}
+.lastw{font:12.5px Consolas,monospace;line-height:1.7;overflow:auto;flex:1;min-height:40px}
+.controls{grid-column:1/3;display:flex;flex-wrap:wrap;gap:8px}
+.cb{padding:11px 18px;color:#fff;font-weight:700;font-size:13px}
+.cb:disabled{opacity:.45;cursor:not-allowed}
+.c-start{background:#16a34a}.c-stop{background:#e11d48}.c-auto{background:#94a3b8}.c-auto.on{background:#2563eb}.c-pick{background:#f97316}.c-next{background:#7c3aed}.c-retry{background:#06b6d4}.c-ret{background:#db2777}
+.hint{grid-column:1/3;background:#eef2ff;border-left:3px solid var(--purple);padding:8px 12px;font-size:12.5px;color:#334155}
+.speed{display:flex;gap:4px;align-items:center;font-size:11px;color:var(--mute)}
+.speed button{background:#e2e8f0;padding:4px 8px;font-size:11px;font-weight:700}
+.speed button.on{background:var(--orange);color:#fff}
+h2.pt{margin:4px 0 6px;font-size:22px;border-left:5px solid var(--green);padding-left:10px}
+.pdesc{color:var(--mute);font-size:12.5px;margin:0 0 12px;max-width:900px;line-height:1.6}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+th{background:#eef2ff;color:var(--purple);font-size:12px;padding:8px;font-weight:700}
+td{text-align:center;padding:8px;border-top:1px solid #f1f5f9;font-size:13px}
+.rbtn{background:var(--red);color:#fff;padding:10px 18px;font-weight:700;margin-top:12px}
+.obtn{background:var(--orange);color:#fff;padding:10px 18px;font-weight:700}
+.gbtn{background:#94a3b8;color:#fff;padding:10px 18px;font-weight:700}
+.prog{height:10px;background:#e2e8f0;margin:12px 0;max-width:600px}
+.prog i{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+.calview{height:min(52vh,460px);margin-top:12px}
+pre.log{background:#fff;border:1px solid var(--line);padding:10px 12px;font:12.5px/1.55 Consolas,monospace;height:calc(100vh - 230px);min-height:300px;overflow:auto;margin:0}
+pre.log .a{color:#7c3aed}pre.log .e{color:#e11d48}pre.log .g{color:#16a34a}
+footer{display:flex;align-items:center;gap:20px;padding:7px 18px;background:#fff;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+footer i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#16a34a;margin-right:6px;vertical-align:-1px}
+footer .ver{margin-left:auto;color:var(--purple);font-weight:700}
+.lock{position:fixed;inset:0;background:linear-gradient(135deg,#312e81,#1e3a8a 50%,#0e7490);display:grid;place-items:center;z-index:20;color:#fff}
+.lockbox{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);padding:28px 34px;text-align:center;width:min(440px,92vw)}
+.face{width:220px;height:165px;margin:16px auto;background:#0f172a;position:relative;overflow:hidden;border:2px solid rgba(255,255,255,.3)}
+.face svg{position:absolute;inset:0;margin:auto}
+.scan{position:absolute;left:0;right:0;height:3px;background:#22d3ee;box-shadow:0 0 12px #22d3ee;top:0;animation:scan 1.4s linear infinite}
+@keyframes scan{to{top:100%}}
+.frames{display:flex;gap:6px;justify-content:center;margin:8px 0 14px}
+.frames i{width:22px;height:8px;background:rgba(255,255,255,.2)}
+.frames i.ok{background:#22c55e}
+.lockbtn{background:#22c55e;color:#06260f;font-weight:800;padding:11px 22px}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#cbd5e1;font-size:12px;letter-spacing:1px;background:#1e293b;z-index:2}
+a.back{color:#fff;opacity:.85;font-size:11.5px}
+@media (max-width:1100px){.main{grid-template-columns:112px 1fr}nav button{padding:10px 12px;font-size:12.5px;gap:8px}.dash{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 210px;gap:8px}.page{padding:10px}.cb{padding:9px 11px;font-size:12px}.hint{display:none}header{gap:10px;padding:8px 12px}.b-demo{display:none}.right{gap:7px}.counts big{font-size:22px}.weight big{font-size:30px}}
+@media (max-width:860px){.dash{grid-template-columns:1fr 1fr;grid-template-rows:260px auto auto auto}.right{grid-column:1/3;grid-row:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.controls,.hint{grid-column:1/3}}
+@media (max-width:720px){.main{grid-template-columns:1fr}nav{display:flex;overflow:auto;padding:0;border-right:0;border-bottom:1px solid var(--line)}nav button{padding:10px 14px;border-left:0;border-bottom:3px solid transparent;white-space:nowrap}nav button.on{border-bottom-color:var(--blue)}.dash{grid-template-columns:1fr;grid-template-rows:260px 260px auto auto auto}.controls,.hint,.right{grid-column:1}header{flex-wrap:wrap}.app{height:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="logo">✕</div>
+  <div class="brand"><b>Motion-X</b><small>Vision · Weighing · Robotics</small></div>
+  <span id="stateBadge" class="badge b-stop">MACHINE · STOPPED</span>
+  <span class="badge b-demo">WEB DEMO · browser simulation</span>
+  <div class="hspace"></div>
+  <a class="back" href="../#studio">← Back to the portfolio</a>
+  <span class="user"><span data-noi18n>Demo</span> · Admin</span>
+  <button class="hbtn" id="lockBtn">Lock</button>
+</header>
+
+<div class="main">
+<nav id="nav">
+  <button data-p="dash" class="on"><i style="background:#2563eb"></i>Dashboard</button>
+  <button data-p="learn"><i style="background:#16a34a"></i>Learning</button>
+  <button data-p="calib"><i style="background:#f97316"></i>Calibration</button>
+  <button data-p="users"><i style="background:#7c3aed"></i>Users</button>
+  <button data-p="log"><i style="background:#06b6d4"></i>Log</button>
+</nav>
+
+<!-- ================= Dashboard ================= -->
+<section class="page" id="p-dash">
+ <div class="dash">
+  <div class="panel"><h4>Vision camera · D455 (simulated)</h4>
+    <div class="view" id="visionBox"><canvas id="vision"></canvas><canvas id="visionOv"></canvas></div>
+  </div>
+  <div class="panel p-purple"><h4>Robot simulator · drag to turn, wheel to zoom</h4>
+    <div class="view" id="simBox"><div class="loading" id="loading">LOADING ROBOT MODEL…</div><span class="simtag" id="simTag">SIMULATED · web demo</span></div>
+    <div class="joints" id="joints" data-noi18n></div>
+  </div>
+  <div class="right">
+    <div class="panel"><h4>Machine</h4><div class="state" id="stateTxt">Stopped</div></div>
+    <div class="panel p-purple"><h4>HMI (PLC)</h4>
+      <div class="hmi">
+        <div><button class="hmibtn" id="hmiStart">START</button><div style="margin-top:4px">START · M0002A</div></div>
+        <div><input class="qty" id="qty" type="number" min="1" max="8" value="5"><div>Blocks to move · D00030</div></div>
+        <div><big id="moved">0</big>Moved in this batch</div>
+      </div>
+      <div id="hmiTxt" style="margin-top:6px;font-size:12px;font-weight:700">Press START on the HMI</div>
+    </div>
+    <div class="panel p-green"><h4>Load cell · PLC D00400</h4>
+      <div class="weight"><big id="wVal">0</big> g <span class="chip" id="wChip">Empty</span></div>
+      <div style="font-size:11.5px;color:var(--mute)">PLC link OK (RS-485, simulated)</div>
+    </div>
+    <div class="panel p-orange"><h4>This session</h4>
+      <div class="counts"><div><big id="cW" style="color:#16a34a">0</big>Weighed</div><div><big id="cM" style="color:#f97316">0</big>Missed</div><div><big id="cS" style="color:#e11d48">0</big>Skipped</div></div>
+    </div>
+    <div class="panel p-pink" style="flex:1"><h4>Last weights</h4><div class="lastw" id="lastW" data-noi18n></div></div>
+  </div>
+  <div class="controls">
+    <button class="cb c-start" id="bStart">▶ START</button>
+    <button class="cb c-stop" id="bStop">■ STOP</button>
+    <button class="cb c-auto on" id="bAuto">AUTO ON</button>
+    <button class="cb c-pick" id="bPick">Pick now</button>
+    <button class="cb c-next" id="bNext">Next block</button>
+    <button class="cb c-retry" id="bRetry">Retry skipped</button>
+    <button class="cb c-ret" id="bRet">↩ Return block</button>
+    <div class="speed" style="margin-left:auto">Sim speed <button data-s="1" class="on">1×</button><button data-s="2">2×</button><button data-s="4">4×</button></div>
+  </div>
+  <div class="hint">Try it: press <b>START</b> (or set a count and press <b>START</b> on the HMI panel). The camera finds the top block, the robot picks it, puts it on the load cell, and the PLC's gantry takes it away by weight. Missed picks teach the pick height — see the Learning page.</div>
+ </div>
+</section>
+
+<!-- ================= Learning ================= -->
+<section class="page" id="p-learn" hidden>
+  <h2 class="pt">Learned pick height</h2>
+  <p class="pdesc">Each block is picked at its own height, from the height the camera measures: 12.0 + 1.05 × measured height (fitted to taught heights). On top of that a correction is learned per stack layer: a block that arrives on the load cell makes the next pick 1 mm higher, a missed block 3 mm lower. Saved automatically.</p>
+  <table><thead><tr><th>Stack layer</th><th>Block top (mm)</th><th>Correction (mm)</th><th>Weighed</th><th>Missed</th><th>Success</th><th>Last change</th></tr></thead><tbody id="learnBody"></tbody></table>
+  <p class="pdesc" style="margin-top:10px">Heights not in the list use a correction of +0 mm. Only admins can reset.</p>
+  <button class="rbtn" id="bResetLearn">Reset learning</button>
+</section>
+
+<!-- ================= Calibration ================= -->
+<section class="page" id="p-calib" hidden>
+  <h2 class="pt" style="border-color:var(--orange)">Automatic calibration</h2>
+  <p class="pdesc">Teaches the program where the camera is relative to the robot. Run it after the camera was moved. 1. Remove all blocks from the plate (the demo does this for you). 2. Keep hands out of the robot area. 3. Press Run — the robot visits 36 points (about 3 minutes on the real machine; faster here).</p>
+  <div style="display:flex;gap:8px"><button class="obtn" id="bCal">Run auto calibration</button><button class="gbtn" id="bCalStop">Cancel</button></div>
+  <div class="prog"><i id="calBar"></i></div>
+  <div id="calTxt" style="font-size:14px;line-height:1.6">Last calibration: 2026-12-17 20:28 · average error 1.0 mm</div>
+  <div class="panel calview p-orange"><h4>Robot simulator</h4><div class="view" id="calBox"></div></div>
+</section>
+
+<!-- ================= Users ================= -->
+<section class="page" id="p-users" hidden>
+  <h2 class="pt" style="border-color:var(--purple)">Users and face IDs</h2>
+  <p class="pdesc">Everyone with a face ID can log in. Admins can calibrate, add or delete face IDs and reset learning. The face model retrains itself after every change. (Demo: no camera is used and no faces are stored.)</p>
+  <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+    <button class="cb c-start" disabled>+ New face ID</button><button class="cb" style="background:#2563eb" disabled>Re-scan face</button><button class="cb c-next" disabled>Make Admin</button><button class="cb c-retry" disabled>Make Operator</button><button class="cb c-stop" disabled>Delete</button>
+    <span style="margin-left:auto;color:#16a34a;font-weight:700;align-self:center">✓ Face model up to date</span>
+  </div>
+  <table><thead><tr><th>Name</th><th>Role</th><th>ID</th><th>Department</th><th>Photos</th><th>Registered</th></tr></thead>
+  <tbody data-noi18n><tr><td>Demo</td><td>Admin</td><td>1</td><td>R&amp;D</td><td>20</td><td>2026-11-10</td></tr><tr><td>Visitor</td><td>Operator</td><td>2</td><td>Engineering</td><td>20</td><td>2026-11-20</td></tr></tbody></table>
+</section>
+
+<!-- ================= Log ================= -->
+<section class="page" id="p-log" hidden>
+  <h2 class="pt" style="border-color:var(--cyan)">Log</h2>
+  <p class="pdesc">Machine log and access log (in the real app saved to studio_log.txt and access_log.csv).</p>
+  <pre class="log" id="logBox" data-noi18n></pre>
+</section>
+</div>
+
+<footer>
+  <span><i></i>Robot</span><span><i></i>Camera</span><span><i></i>PLC</span><span><i></i>Face model</span>
+  <a href="../simulator/sim3d/mirobot_LICENSE.txt" target="_blank" rel="noopener" style="color:inherit;margin-left:auto">Mirobot model: WLKATA, Apache-2.0</a>
+  <span class="ver" style="margin-left:0">Motion-X 2.1 · web demo</span><span id="clock" data-noi18n></span>
+</footer>
+</div>
+
+<div class="lock" id="lock" hidden>
+  <div class="lockbox">
+    <div class="logo" style="margin:0 auto">✕</div>
+    <h2 style="margin:12px 0 4px">Motion-X</h2>
+    <div id="lockMsg" style="opacity:.85">Locked. Look at the camera to log in.</div>
+    <div class="face"><svg width="110" height="130" viewBox="0 0 110 130" fill="none" stroke="#22d3ee" stroke-width="2.5" opacity=".75"><ellipse cx="55" cy="58" rx="36" ry="46"/><circle cx="41" cy="52" r="4"/><circle cx="69" cy="52" r="4"/><path d="M42 80q13 10 26 0"/><rect x="10" y="8" width="90" height="110" stroke-dasharray="14 8"/></svg><div class="scan"></div></div>
+    <div class="frames" id="frames"><i></i><i></i><i></i><i></i><i></i></div>
+    <button class="lockbtn" id="unlockBtn">Log in (demo face scan)</button>
+    <div style="font-size:11px;opacity:.7;margin-top:10px">Demo only: no camera is opened. The real app needs 5 matching frames.</div>
+  </div>
+</div>
+
+<script src="../simulator/vendor/three.min.js"></script>
+<script src="../simulator/vendor/OrbitControls.js"></script>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const T = s => (window.simT ? window.simT(s) : s);
+
+// ================= clock & tasks (same pattern as the machine simulator) =================
+class Abort extends Error {}
+const sim = { t: 0, speed: 1, tasks: [] };
+const tween = (dur, apply) => { const p = new Promise((res, rej) => sim.tasks.push({ t0: sim.t, dur: Math.max(dur, 1e-3), apply, res, rej })); p.catch(() => {}); return p; };
+const wait = s => tween(s, () => {});
+function stepTasks() {
+  const list = sim.tasks; sim.tasks = [];
+  for (const k of list) {
+    const p = Math.min(1, (sim.t - k.t0) / k.dur);
+    k.apply(p < .5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p));
+    if (p >= 1) k.res(); else sim.tasks.push(k);
+  }
+}
+function abortAll() { const l = sim.tasks; sim.tasks = []; l.forEach(k => k.rej(new Abort())); }
+
+// ================= log =================
+const logLines = [];
+const pad = n => String(n).padStart(2, '0');
+function now() { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; }
+function log(msg, cls) {
+  logLines.push({ t: now(), msg, cls }); if (logLines.length > 400) logLines.shift();
+  const box = $('#logBox');
+  const span = document.createElement('span'); if (cls) span.className = cls;
+  span.textContent = `${logLines[logLines.length - 1].t}  ${T(msg)}\n`; box.appendChild(span);
+  while (box.childNodes.length > 400) box.firstChild.remove();
+  box.scrollTop = box.scrollHeight;
+}
+
+// ================= three.js scene (CAD frame: Z up, mm, robot base at the origin) =================
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xeef2f7);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f94, 0.75));
+const sun = new THREE.DirectionalLight(0xffffff, 0.75); sun.position.set(-300, 900, 500); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -500, right: 500, top: 500, bottom: -500, near: 50, far: 3000 }); sun.shadow.bias = -0.0005;
+scene.add(sun); const fill = new THREE.DirectionalLight(0xffffff, 0.3); fill.position.set(600, 400, -500); scene.add(fill);
+const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; scene.add(root);
+const M = {
+  table: new THREE.MeshStandardMaterial({ color: 0xc9ced4, metalness: 0.45, roughness: 0.45 }),
+  plate: new THREE.MeshStandardMaterial({ color: 0x9aa1a9, metalness: 0.5, roughness: 0.5 }),
+  white: new THREE.MeshStandardMaterial({ color: 0xf1f1ee, roughness: 0.6 }),
+  dark: new THREE.MeshStandardMaterial({ color: 0x2b2e33, roughness: 0.6 }),
+  grey: new THREE.MeshStandardMaterial({ color: 0x4a4f56, roughness: 0.55 }),
+  black: new THREE.MeshStandardMaterial({ color: 0x141518, roughness: 0.7 }),
+  alu: new THREE.MeshStandardMaterial({ color: 0xd0d4d9, metalness: 0.5, roughness: 0.4 }),
+};
+function box(w, d, h, mat, x, y, z, parent) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, d, h), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; (parent || root).add(m); return m; }
+function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t; }
+
+// machine table, infeed plate (perforated look), load cell, gantry rail for context
+box(620, 520, 12, M.table, 90, 0, -6);
+const perf = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#a4abb3'; g.fillRect(0, 0, w, h); g.fillStyle = '#5d646c'; for (let i = 6; i < w; i += 12) for (let j = 6; j < h; j += 12) { g.beginPath(); g.arc(i, j, 3, 0, 7); g.fill(); } });
+perf.wrapS = perf.wrapT = THREE.RepeatWrapping; perf.repeat.set(2, 2);
+const PLATE = { x: 150, y: -122, w: 170, d: 150 };
+const plateM = box(PLATE.w, PLATE.d, 3, new THREE.MeshStandardMaterial({ map: perf, metalness: 0.4, roughness: 0.5 }), PLATE.x, PLATE.y, -1.5);
+const LC = { x: 165, y: 112, r: 42, top: 14 };
+{ const b = new THREE.Mesh(new THREE.CylinderGeometry(LC.r + 4, LC.r + 4, 6, 40), M.dark); b.rotation.x = Math.PI / 2; b.position.set(LC.x, LC.y, 3); root.add(b);
+  const p = new THREE.Mesh(new THREE.CylinderGeometry(LC.r, LC.r, 4, 40), M.white); p.rotation.x = Math.PI / 2; p.position.set(LC.x, LC.y, LC.top - 2); p.castShadow = p.receiveShadow = true; root.add(p); }
+box(560, 30, 26, M.alu, 90, 250, 13); box(560, 30, 26, M.alu, 90, -250, 13);   // frame rails
+
+// soft contact shadow under the robot base (no shadow map: keeps the demo fast)
+{ const t = canvasTex(128, 128, (g, w, h) => { const r = g.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2); r.addColorStop(0, 'rgba(0,0,0,.35)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(260, 260), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false })); m.position.set(10, 0, 0.3); root.add(m); }
+// ---- WLKATA Mirobot: official meshes + URDF joint chain (mirobot_urdf_2, Apache-2.0) ----
+const URDF = [
+  { xyz: [0, 0, 0.065406], rpy: [0, 0, 0], axis: [0, 0, 1], lim: [-1.7453, 2.7925] },
+  { xyz: [0.029687, -0.022, 0.061593], rpy: [3.1402, -1.5708, 1.5722], axis: [0, 0, 1], lim: [-0.5235, 1.2217] },
+  { xyz: [0.108, 0, -0.0094471], rpy: [0, 0, 0], axis: [0, 0, 1], lim: [-2.9671, 1.0472] },
+  { xyz: [0.020001, 0.10743, 0.031439], rpy: [-1.5708, 0, 0], axis: [0, 0, 1], lim: [-6.1086, 6.1086] },
+  { xyz: [0, -0.010414, 0.06155], rpy: [1.5708, -1.5708, -3.1416], axis: [0, 0, -1], lim: [-3.5779, 0.6283] },
+  { xyz: [0, -0.01628, 0.010525], rpy: [-1.5708, 0, 0], axis: [0, 0, 1], lim: [-6.2832, 6.2832] },
+];
+const LINK_RGB = [[0.44, 0.5, 0.56], [0.83, 0.83, 0.83], [1, 0.55, 0.05], [0.83, 0.83, 0.83], [1, 0.55, 0.05], [0.44, 0.5, 0.56], [0.83, 0.83, 0.83]];
+const robot = new THREE.Group(); robot.scale.setScalar(1000); root.add(robot);
+const linkHolders = [robot], jointG = [];
+{ let parent = robot;
+  URDF.forEach(j => { const o = new THREE.Group(); o.position.set(...j.xyz); o.rotation.set(j.rpy[0], j.rpy[1], j.rpy[2], 'ZYX'); parent.add(o);
+    const g = new THREE.Group(); o.add(g); g.userData.axis = new THREE.Vector3(...j.axis); jointG.push(g); linkHolders.push(g); parent = g; }); }
+const toolBase = new THREE.Group(); toolBase.position.set(0, 0, -0.0295); jointG[5].add(toolBase);
+{ const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.012, 20), M.grey); stem.rotation.x = Math.PI / 2; stem.position.z = -0.006; toolBase.add(stem);
+  const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0095, 0.01, 24), M.black); cup.rotation.x = Math.PI / 2; cup.position.z = -0.017; toolBase.add(cup); }
+const rCup = new THREE.Group(); rCup.position.set(0, 0, -0.022); toolBase.add(rCup);
+const R = { q: [0, 0, 0, 0, 0, 0], tip: null, held: null, pump: false };
+function setQ(q) { R.q = q.slice(); jointG.forEach((g, i) => g.quaternion.setFromAxisAngle(g.userData.axis, q[i])); robot.updateMatrixWorld(true); }
+const _p = new THREE.Vector3(), _p0 = new THREE.Vector3();
+function fk() { root.updateMatrixWorld(true); rCup.getWorldPosition(_p); root.worldToLocal(_p); toolBase.getWorldPosition(_p0); root.worldToLocal(_p0); return { p: _p.clone(), d: _p.clone().sub(_p0).normalize() }; }
+const IKJ = [0, 1, 2, 4];
+function ikSolve(t, seed) {
+  const q = (seed || R.q).slice(); q[3] = 0; q[5] = 0;
+  const err = () => { const f = fk(); return [f.p.x - t.x, f.p.y - t.y, f.p.z - t.z, f.d.x * 120, f.d.y * 120, (f.d.z + 1) * 120]; };
+  let e = (setQ(q), err()), best = q.slice(), bestN = Infinity;
+  for (let it = 0; it < 40; it++) {
+    const n = Math.hypot(...e); if (n < bestN) { bestN = n; best = q.slice(); } if (n < 0.05) break;
+    const J = IKJ.map(k => { const h = 1e-4, qq = q.slice(); qq[k] += h; setQ(qq); const e2 = err(); return e2.map((v, i) => (v - e[i]) / h); });
+    const A = [0, 1, 2, 3].map(a => [0, 1, 2, 3].map(b => J[a].reduce((s, v, i) => s + v * J[b][i], 0) + (a === b ? 4 : 0)));
+    const g = [0, 1, 2, 3].map(a => -J[a].reduce((s, v, i) => s + v * e[i], 0));
+    for (let c = 0; c < 4; c++) { let p = c; for (let r = c + 1; r < 4; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r; [A[c], A[p]] = [A[p], A[c]]; [g[c], g[p]] = [g[p], g[c]]; for (let r = c + 1; r < 4; r++) { const f = A[r][c] / A[c][c]; for (let k = c; k < 4; k++) A[r][k] -= f * A[c][k]; g[r] -= f * g[c]; } }
+    const dq = [0, 0, 0, 0]; for (let c = 3; c >= 0; c--) { let s = g[c]; for (let k = c + 1; k < 4; k++) s -= A[c][k] * dq[k]; dq[c] = s / A[c][c]; }
+    IKJ.forEach((k, i) => { const step = Math.max(-0.3, Math.min(0.3, dq[i])); q[k] = Math.max(URDF[k].lim[0], Math.min(URDF[k].lim[1], q[k] + step)); });
+    setQ(q); e = err();
+  }
+  const n = Math.hypot(...e); if (n < bestN) { bestN = n; best = q.slice(); }
+  setQ(best); return { q: best, err: bestN };
+}
+function seedFor(t) { const a = Math.atan2(t.y, t.x); return [Math.max(URDF[0].lim[0], Math.min(URDF[0].lim[1], a)), 0.3, -0.6, 0, -1.2, 0]; }
+const RV = 260, RW = 2.8;
+const HOME = { x: 150, y: 0, z: 150 };
+async function moveJ(t) {
+  const q0 = R.q.slice(); const q1 = ikSolve(t, seedFor(t)).q; setQ(q0);
+  const dmax = Math.max(...q1.map((v, i) => Math.abs(v - q0[i])));
+  await tween(dmax / RW + 0.15, k => setQ(q0.map((v, i) => v + (q1[i] - v) * k)));
+  setQ(q1); R.tip = { ...t };
+}
+async function moveL(t) {
+  const a = { ...R.tip }, d = Math.hypot(t.x - a.x, t.y - a.y, t.z - a.z); if (d < 0.1) return;
+  await tween(d / RV + 0.1, k => { ikSolve({ x: a.x + (t.x - a.x) * k, y: a.y + (t.y - a.y) * k, z: a.z + (t.z - a.z) * k }); });
+  R.tip = { ...t };
+}
+async function loadMirobot() {
+  const meta = await (await fetch('../simulator/sim3d/mirobot.json')).json();
+  const b64 = (await (await fetch('../simulator/sim3d/mirobot.b64.txt')).text()).trim();
+  const bin = atob(b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  meta.links.forEach((L, i) => {
+    const q = new Uint16Array(u8.buffer, L.pos, L.nv * 3), pos = new Float32Array(L.nv * 3);
+    for (let k = 0; k < pos.length; k++) { const a = k % 3; pos[k] = L.o[a] + q[k] * L.s[a]; }
+    const idx = L.wide ? new Uint32Array(u8.buffer, L.idx, L.nt * 3).slice() : new Uint16Array(u8.buffer, L.idx, L.nt * 3).slice();
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeVertexNormals();
+    const c = LINK_RGB[i];
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: new THREE.Color(c[0], c[1], c[2]).convertSRGBToLinear(), roughness: 0.45, metalness: 0.15 }));
+    m.castShadow = m.receiveShadow = true; linkHolders[i].add(m);
+  });
+}
+
+// ================= blocks =================
+const BH = 32, BW = 40;
+const STACK_XY = [[118, -95], [172, -100], [126, -158], [178, -160]];
+const STACK_N = [3, 2, 1, 2];
+const blueMat = new THREE.MeshStandardMaterial({ color: 0x2440d6, roughness: 0.45 });
+let blocks = [];            // {id, w, mesh, stack, level, yaw, miss, skipped, state:'plate'|'held'|'cell'|'gone'}
+const stacks = STACK_XY.map(() => []);
+function makeBlock(id, w) {
+  const top = canvasTex(128, 128, (g, W, H) => { g.fillStyle = '#2440d6'; g.fillRect(0, 0, W, H); g.fillStyle = '#fff'; g.fillRect(W * .25, H * .3, W * .5, H * .4); g.fillStyle = '#111'; g.font = 'bold 44px Segoe UI, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(id), W / 2, H / 2 + 2); });
+  const mats = [blueMat, blueMat, blueMat, blueMat, new THREE.MeshStandardMaterial({ map: top, roughness: 0.45 }), blueMat];
+  const m = new THREE.Mesh(new THREE.BoxGeometry(BW, BW, BH), mats.map(x => x.clone())); m.castShadow = m.receiveShadow = true; root.add(m);
+  return m;
+}
+function placeOnStack(b, s) {
+  b.stack = s; b.level = stacks[s].length; stacks[s].push(b); b.state = 'plate';
+  const [x, y] = STACK_XY[s]; root.attach(b.mesh); b.mesh.scale.set(1, 1, 1);
+  b.mesh.position.set(x + (Math.random() - .5) * 4, y + (Math.random() - .5) * 4, b.level * BH + BH / 2);
+  b.mesh.rotation.set(0, 0, b.yaw); setOpacity(b, 1);
+}
+function setOpacity(b, o) { b.mesh.material.forEach(m => { m.transparent = o < 1; m.opacity = o; }); b.mesh.visible = o > 0.01; }
+const topOf = b => b.mesh.position.z + BH / 2;
+function resetBlocks() {
+  blocks.forEach(b => { root.remove(b.mesh); }); blocks = []; stacks.forEach(s => s.length = 0);
+  let id = 1;
+  STACK_N.forEach((n, s) => { for (let k = 0; k < n; k++) { const w = Math.round(80 + Math.random() * 340); const b = { id, w, mesh: makeBlock(id, w), yaw: (Math.random() - .5) * 0.5, miss: 0, skipped: false }; blocks.push(b); placeOnStack(b, s); id++; } });
+}
+resetBlocks();
+
+// ================= learning (per stack layer) =================
+const NEED = [6, 6, 6];     // the real machine settled at +6 mm on every layer
+const START_CORR = [7, 9, 8];
+const learn = [0, 1, 2].map(i => ({ corr: START_CORR[i], w: 0, m: 0, last: '—' }));
+function stamp() { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+function renderLearn() {
+  $('#learnBody').innerHTML = learn.map((L, i) => { const n = L.w + L.m; return `<tr><td>${i + 1}</td><td>~${(i + 1) * BH}</td><td>${L.corr >= 0 ? '+' : ''}${L.corr}</td><td>${L.w}</td><td>${L.m}</td><td>${n ? Math.round(L.w / n * 100) + '%' : '—'}</td><td>${L.last}</td></tr>`; }).join('');
+}
+renderLearn();
+
+// ================= state =================
+const S = { running: false, auto: true, busy: false, pickReq: false, nextOffset: 0, weighed: 0, missed: 0, skipped: 0, moved: 0, batch: 0, hmiOn: false, locked: false, calib: false, slots: {}, sorted: [], cellW: 0, target: null };
+const ST = { stopped: ['MACHINE · STOPPED', 'b-stop'], run: ['MACHINE · RUNNING', 'b-run'], wait: ['MACHINE · WAITING', 'b-wait'], cal: ['CALIBRATING', 'b-wait'] };
+function setState(kind, txt) { const [b, c] = ST[kind]; const el = $('#stateBadge'); el.textContent = b; el.className = 'badge ' + c; $('#stateTxt').textContent = txt; }
+function counts() {
+  $('#cW').textContent = S.weighed; $('#cM').textContent = S.missed; $('#cS').textContent = S.skipped; $('#moved').textContent = S.moved;
+  $('#hmiStart').classList.toggle('on', S.hmiOn); $('#bAuto').classList.toggle('on', S.auto); $('#bAuto').textContent = S.auto ? 'AUTO ON' : 'AUTO OFF';
+  $('#bStart').disabled = S.running || S.calib; $('#bStop').disabled = !S.running; $('#bPick').disabled = !S.running || S.busy;
+  $('#bCal').disabled = S.running || S.calib;
+}
+function setWeight(w, busy) { S.cellW = w; $('#wVal').textContent = Math.round(w); const c = $('#wChip'); c.textContent = w > 0 ? (busy ? 'Weighing…' : 'Stable') : 'Empty'; c.classList.toggle('busy', !!busy); }
+
+// ================= the pick cycle =================
+function pickable() {
+  const tops = stacks.map(s => s[s.length - 1]).filter(b => b && !b.skipped);
+  tops.sort((a, b) => topOf(b) - topOf(a));
+  return tops;
+}
+function chooseTarget() { const t = pickable(); if (!t.length) return null; return t[S.nextOffset % t.length]; }
+
+async function cycle() {
+  const b = chooseTarget();
+  if (!b) {
+    const left = blocks.filter(x => x.state === 'plate').length;
+    log(left ? 'No pickable block: the rest are skipped. Press Retry skipped.' : 'Plate empty: all blocks are sorted. Press Return block to put them back.', 'e');
+    S.auto = false; S.pickReq = false; setState('wait', left ? 'WAIT: blocks skipped' : 'WAIT: plate empty'); counts(); return;
+  }
+  S.busy = true; S.target = b; counts();
+  const layer = Math.min(2, b.level), L = learn[layer];
+  const top = topOf(b), x = b.mesh.position.x, y = b.mesh.position.y;
+  const measured = top + (Math.random() - .5) * 1.2;
+  setState('run', `PICK block #${b.id} · layer ${layer + 1}`);
+  log(`Camera: block #${b.id} at X${x.toFixed(0)} Y${y.toFixed(0)} Z${top.toFixed(0)} h${measured.toFixed(0)}`);
+  await moveJ({ x, y, z: top + 45 });
+  const e = L.corr - NEED[layer];                    // > 1.5 mm too high: the cup does not seal
+  const hit = e <= 1.5 && Math.random() > 0.04;
+  await moveL({ x, y, z: top + Math.max(0, e) * 1.6 });
+  R.pump = true; log(`Pump ON · pick height ${(12 + 1.05 * measured).toFixed(1)} mm, correction ${L.corr >= 0 ? '+' : ''}${L.corr} mm`);
+  if (hit) { rCup.attach(b.mesh); stacks[b.stack].pop(); b.state = 'held'; R.held = b; }
+  await wait(0.15);
+  await moveL({ x, y, z: top + 45 });
+  await moveJ({ x: LC.x, y: LC.y, z: LC.top + BH + 45 });
+  await moveL({ x: LC.x, y: LC.y, z: LC.top + BH + 1 });
+  R.pump = false;
+  if (R.held) { const hb = R.held; root.attach(hb.mesh); hb.mesh.position.z = LC.top + BH / 2; hb.state = 'cell'; R.held = null; }
+  await wait(0.1);
+  await moveL({ x: LC.x, y: LC.y, z: LC.top + BH + 45 });
+  if (hit) {
+    // load cell settles, the PLC reads D00400
+    await tween(0.6, k => setWeight(b.w * Math.min(1, k * 1.15) + (k < 1 ? (Math.random() - .5) * 8 : 0), true));
+    setWeight(b.w, false);
+    L.w++; L.corr += 1; L.last = stamp(); S.weighed++; S.moved++; b.miss = 0;
+    log(`Load cell D00400 = ${b.w} g · block #${b.id} weighed · next pick on layer ${layer + 1} 1 mm higher`, 'g');
+    const lw = $('#lastW'); lw.innerHTML = `#${b.id} &nbsp; ${String(b.w).padStart(4)} g<br>` + lw.innerHTML;
+    const slot = sortSlot(b.w); S.slots[slot] = true; S.sorted.push(b);
+    log(`PLC: ${b.w} g → slot ${slot} (gantry)`);
+    moveJ(HOME).catch(() => {});
+    await gantryTake(b);
+    setWeight(0, false);
+  } else {
+    L.m++; L.corr -= 3; L.last = stamp(); S.missed++; b.miss++;
+    log(`No weight after place: block #${b.id} missed · next pick on layer ${layer + 1} 3 mm lower`, 'e');
+    if (b.miss >= 2) { b.skipped = true; S.skipped++; log(`Block #${b.id} skipped after 2 misses`, 'e'); }
+    await moveJ(HOME);
+  }
+  renderLearn(); S.busy = false; S.target = null; counts();
+  if (S.batch && S.moved >= S.batch) {
+    log(`Batch done: ${S.moved}/${S.batch} blocks. Auto off.`, 'g');
+    S.batch = 0; S.hmiOn = false; S.auto = false; setState('wait', 'WAIT: press START on the HMI'); $('#hmiTxt').textContent = T('Batch done · press START on the HMI'); counts();
+  }
+}
+function sortSlot(w) {
+  const base = w < 150 ? 1 : w < 300 ? 4 : 7;
+  for (let s = base; s < base + 3; s++) if (!S.slots[s]) return s;
+  return base;
+}
+async function gantryTake(b) {
+  await wait(0.35);
+  const z0 = b.mesh.position.z;
+  await tween(0.7, k => { b.mesh.position.z = z0 + 140 * k; setOpacity(b, 1 - k); });
+  b.state = 'gone'; b.mesh.visible = false;
+}
+
+async function machineLoop() {
+  while (S.running) {
+    if (S.locked) { setState('wait', 'PAUSE: locked'); await wait(0.3); continue; }
+    if (S.auto || S.pickReq) {
+      S.pickReq = false;
+      try { await cycle(); } catch (e) { if (!(e instanceof Abort)) { console.error(e); log('Script error: ' + e.message, 'e'); } break; }
+      await wait(0.1);
+    } else { if (!S.busy) setState('wait', S.hmiOn ? 'WAIT' : 'WAIT: press Pick now or AUTO'); await wait(0.2); }
+  }
+}
+function startMachine() {
+  if (S.running || S.calib) return;
+  S.running = true; log('[access] Demo: machine started (web demo)', 'a'); setState('run', 'Running'); counts(); machineLoop();
+}
+function stopMachine() {
+  if (!S.running) return;
+  S.running = false; S.busy = false; S.pickReq = false; abortAll();
+  if (R.held) { const b = R.held; R.held = null; placeOnStack(b, b.stack); log(`Block #${b.id} put back on the plate`); }
+  R.pump = false; setState('stopped', 'Stopped'); log('[access] Demo: machine stopped', 'a');
+  moveJ(HOME).catch(() => {}); counts();
+}
+
+// ================= buttons =================
+$('#bStart').onclick = () => startMachine();
+$('#bStop').onclick = () => stopMachine();
+$('#bAuto').onclick = () => { S.auto = !S.auto; log(`Auto ${S.auto ? 'ON' : 'OFF'}`); counts(); };
+$('#bPick').onclick = () => { if (S.running && !S.busy) { S.pickReq = true; log('Pick now'); } };
+$('#bNext').onclick = () => { S.nextOffset++; const t = chooseTarget(); log(t ? `Next block: #${t.id}` : 'No pickable block'); };
+$('#bRetry').onclick = () => { let n = 0; blocks.forEach(b => { if (b.skipped) { b.skipped = false; b.miss = 0; n++; } }); log(`Retry skipped: ${n} block(s)`); counts(); };
+$('#bRet').onclick = () => {
+  const b = S.sorted.pop(); if (!b) { log('Nothing to return'); return; }
+  const s = stacks.map((st, i) => [st.length, i]).sort((a, c) => a[0] - c[0])[0][1];
+  b.miss = 0; b.skipped = false; placeOnStack(b, s); S.slots = {}; S.sorted.forEach(x => S.slots[sortSlot(x.w)] = true);
+  log(`Block #${b.id} returned to the plate`);
+};
+$('#hmiStart').onclick = () => {
+  const q = Math.max(1, Math.min(8, parseInt($('#qty').value) || 1)); $('#qty').value = q;
+  S.hmiOn = true; S.batch = q; S.moved = 0; S.auto = true;
+  log(`HMI: START M0002A OFF→ON · D00030 = ${q} blocks`); $('#hmiTxt').textContent = T(`Batch of ${q} blocks running`);
+  counts(); startMachine();
+};
+document.querySelectorAll('.speed button').forEach(b => b.onclick = () => { sim.speed = +b.dataset.s; document.querySelectorAll('.speed button').forEach(x => x.classList.toggle('on', x === b)); });
+$('#bResetLearn').onclick = () => { learn.forEach((L, i) => { L.corr = START_CORR[i]; L.w = 0; L.m = 0; L.last = '—'; }); renderLearn(); log('Learning reset (admin)'); };
+
+// pages
+let curPage = 'dash';
+document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
+  curPage = b.dataset.p; document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('on', x === b));
+  ['dash', 'learn', 'calib', 'users', 'log'].forEach(p => $('#p-' + p).hidden = p !== curPage);
+  mountMain(); resize();
+});
+
+// lock + demo face login
+let lastAct = Date.now();
+['mousemove', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, () => lastAct = Date.now()));
+function lock(reason) {
+  if (S.locked) return; S.locked = true; $('#lock').hidden = false;
+  log(`[access] Demo: ${reason}`, 'a'); log('PLC: M00950 OFF (logged out)'); log('PLC: M0002E ON (PAUSE: locked)');
+  document.querySelectorAll('#frames i').forEach(i => i.classList.remove('ok')); $('#unlockBtn').disabled = false;
+}
+$('#lockBtn').onclick = () => lock('locked');
+$('#unlockBtn').onclick = async () => {
+  $('#unlockBtn').disabled = true; const fr = document.querySelectorAll('#frames i');
+  for (let i = 0; i < 5; i++) { await new Promise(r => setTimeout(r, 380)); fr[i].classList.add('ok'); }
+  await new Promise(r => setTimeout(r, 300));
+  S.locked = false; $('#lock').hidden = true; lastAct = Date.now();
+  log('[access] Demo: login (Admin)', 'a'); log('PLC: M00950 ON (face login)'); log('PLC: M0002E OFF (PAUSE released: login)');
+};
+setInterval(() => { if (!S.locked && Date.now() - lastAct > 10 * 60 * 1000) lock('auto-locked (no use)'); $('#clock').textContent = new Date().toISOString().slice(0, 10) + '  ' + now(); }, 1000);
+
+// ================= calibration =================
+const marker = new THREE.Mesh(new THREE.SphereGeometry(5, 16, 12), new THREE.MeshBasicMaterial({ color: 0xff2d55 })); marker.visible = false; root.add(marker);
+let calAbort = false;
+$('#bCal').onclick = async () => {
+  if (S.running || S.calib) return;
+  S.calib = true; calAbort = false; counts(); setState('cal', 'Calibrating: 0/36');
+  const hidden = blocks.filter(b => b.state === 'plate'); hidden.forEach(b => b.mesh.visible = false);
+  log('Calibration started: 36 points at 3 heights');
+  const pts = []; [60, 100, 140].forEach(z => { for (let i = 0; i < 12; i++) { const a = -0.9 + (i % 6) * 0.36, r = i < 6 ? 150 : 200; pts.push({ x: r * Math.cos(a), y: r * Math.sin(a), z }); } });
+  const errs = [];
+  try {
+    for (let i = 0; i < pts.length && !calAbort; i++) {
+      await moveJ(pts[i]); marker.visible = true; marker.position.set(pts[i].x, pts[i].y, pts[i].z);
+      errs.push(0.5 + Math.random() * 1.0);
+      $('#calBar').style.width = ((i + 1) / pts.length * 100) + '%'; $('#stateTxt').textContent = T(`Calibrating: ${i + 1}/36`);
+      $('#calTxt').textContent = T(`Point ${i + 1}/36 · marker seen by the camera`);
+      await wait(0.08);
+    }
+  } catch (e) { if (!(e instanceof Abort)) console.error(e); }
+  marker.visible = false; hidden.forEach(b => b.mesh.visible = true);
+  if (!calAbort && errs.length === 36) {
+    const avg = errs.reduce((a, b) => a + b, 0) / errs.length;
+    $('#calTxt').textContent = T(`Last calibration: ${stamp()} · average error ${avg.toFixed(1)} mm`);
+    log(`Calibration done (solvePnPRansac): average error ${avg.toFixed(1)} mm`, 'g');
+  } else { $('#calTxt').textContent = T('Calibration cancelled'); log('Calibration cancelled', 'e'); }
+  S.calib = false; setState('stopped', 'Stopped'); counts(); await moveJ(HOME).catch(() => {});
+};
+$('#bCalStop').onclick = () => { if (S.calib) { calAbort = true; } };
+
+// ================= renderers =================
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5)); renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.shadowMap.enabled = false;   // the detailed robot mesh made shadows too slow on older GPUs
+const camera = new THREE.PerspectiveCamera(38, 1, 10, 10000);
+camera.position.set(700, 470, 470);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.target.set(140, 60, 0); controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 250; controls.maxDistance = 2500; controls.update();
+function mountMain() { const host = curPage === 'calib' ? $('#calBox') : $('#simBox'); if (renderer.domElement.parentNode !== host) host.appendChild(renderer.domElement); }
+mountMain();
+// simulated D455: top-down camera over the plate and load cell
+const vRenderer = new THREE.WebGLRenderer({ canvas: $('#vision'), antialias: true });
+vRenderer.outputEncoding = THREE.sRGBEncoding;
+const vCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 10, 2000);
+vCam.position.set(148, 900, 126); vCam.up.set(1, 0, 0); vCam.lookAt(148, 0, 126);   // over the infeed plate, like the D455
+function resize() {
+  const host = renderer.domElement.parentNode; if (!host) return;
+  const w = host.clientWidth, h = host.clientHeight; if (w && h) { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  const vb = $('#visionBox'), vw = vb.clientWidth, vh = vb.clientHeight;
+  if (vw && vh) {
+    vRenderer.setPixelRatio(0.6); vRenderer.setSize(vw, vh, false); const ov = $('#visionOv'); ov.width = vw; ov.height = vh;
+    const ar = vw / vh, half = Math.max(105, 120 / Math.min(ar, 1.6) * 1.0); vCam.left = -half * ar; vCam.right = half * ar; vCam.top = half; vCam.bottom = -half; vCam.updateProjectionMatrix();
+  }
+}
+addEventListener('resize', resize);
+const _w = new THREE.Vector3();
+function drawVision() {
+  vRenderer.render(scene, vCam);
+  const ov = $('#visionOv'), g = ov.getContext('2d'), W = ov.width, H = ov.height; g.clearRect(0, 0, W, H);
+  // vignette + label like a real camera feed
+  const grd = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .7); grd.addColorStop(0, 'rgba(0,0,0,0)'); grd.addColorStop(1, 'rgba(0,0,0,.35)'); g.fillStyle = grd; g.fillRect(0, 0, W, H);
+  if (S.calib) return;
+  const proj = (x, y, z) => { _w.set(x, y, z); root.localToWorld(_w); _w.project(vCam); return [(_w.x + 1) / 2 * W, (1 - _w.y) / 2 * H]; };
+  pickable().forEach((b, i) => {
+    const p = b.mesh.position, t = topOf(b), c = Math.cos(b.mesh.rotation.z), s = Math.sin(b.mesh.rotation.z), hw = BW / 2;
+    const pts = [[-hw, -hw], [hw, -hw], [hw, hw], [-hw, hw]].map(([u, v]) => proj(p.x + u * c - v * s, p.y + u * s + v * c, t));
+    const isT = S.target ? S.target === b : i === (S.nextOffset % Math.max(1, pickable().length));
+    g.strokeStyle = isT ? '#22ff55' : 'rgba(34,255,85,.55)'; g.lineWidth = isT ? 3 : 1.5; g.beginPath(); pts.forEach((q, k) => k ? g.lineTo(...q) : g.moveTo(...q)); g.closePath(); g.stroke();
+    const cxy = proj(p.x, p.y, t); g.fillStyle = '#ff2d2d'; g.beginPath(); g.arc(cxy[0], cxy[1], 3.5, 0, 7); g.fill();
+    if (isT) { g.font = 'bold 13px Consolas, monospace'; g.lineWidth = 3; g.strokeStyle = '#000'; const txt = `> X${p.x.toFixed(0)} Y${p.y.toFixed(0)} Z${t.toFixed(0)} h${t.toFixed(0)}`; g.strokeText(txt, cxy[0] - 60, cxy[1] - 26); g.fillStyle = '#fff'; g.fillText(txt, cxy[0] - 60, cxy[1] - 26); }
+  });
+  if (S.cellW > 0) { const q = proj(LC.x, LC.y, LC.top + BH); g.font = 'bold 13px Consolas, monospace'; g.fillStyle = '#facc15'; g.fillText(`${Math.round(S.cellW)} g`, q[0] - 18, q[1] + 34); }
+}
+
+// ================= main loop =================
+let last = performance.now(), vT = 0, jT = 0;
+function frame(now) {
+  const dt = Math.min(0.25, (now - last) / 1000); last = now;
+  sim.t += dt * sim.speed; stepTasks();
+  controls.update();
+  if (renderer.domElement.parentNode && renderer.domElement.parentNode.offsetParent !== null) renderer.render(scene, camera);
+  vT += dt; if (curPage === 'dash' && vT > 0.2) { vT = 0; drawVision(); }
+  if (++jT % 3 === 0) $('#joints').innerHTML = R.q.map((v, i) => `<span><b>J${i + 1}</b>${(v * 180 / Math.PI).toFixed(1)}</span>`).join('');
+  requestAnimationFrame(frame);
+}
+
+if (window.top !== window) document.querySelector('a.back').hidden = true;   // embedded in the portfolio page
+(async () => {
+  resize();
+  setQ(ikSolve(HOME, seedFor(HOME)).q); R.tip = { ...HOME };
+  try { await loadMirobot(); } catch (e) { $('#loading').textContent = 'Could not load the robot model'; console.error(e); return; }
+  $('#loading').hidden = true; resize();
+  log('Motion-X 2.1 web demo started · robot, camera, PLC and face model simulated in the browser');
+  log('[access] Demo: login (Admin)', 'a');
+  counts(); requestAnimationFrame(frame);
+})();
+</script>
+<script src="i18n-dict.js"></script>
+<script src="../sim-i18n.js"></script>
+</body>
+</html>
