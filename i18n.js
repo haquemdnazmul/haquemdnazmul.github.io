@@ -68,12 +68,15 @@ window.PORTFOLIO_I18N = {
   'How the parts talk to each other. The dashed link is the weight reading the PLC sends back to the Python program.': [
     '각 장치가 서로 통신하는 방식입니다. 점선은 PLC가 Python 프로그램으로 보내는 무게 값입니다.',
     'যন্ত্রাংশগুলো কীভাবে একে অপরের সাথে যোগাযোগ করে। ড্যাশ দেওয়া লাইনটি হলো PLC থেকে Python প্রোগ্রামে ফেরত পাঠানো ওজনের রিডিং।'],
-  'The real weight sorting machine: an aluminium frame with a ball-screw gantry and a suction cup above blue test blocks, the load cell plate in the middle, and a TOP touchscreen HMI with start, stop and emergency stop buttons at the front.': [
-    '실제 무게 분류 설비: 알루미늄 프레임에 볼스크루 갠트리와 흡착컵이 파란 시험 블록 위에 있고, 가운데에 로드셀 판, 앞쪽에 시작·정지·비상정지 버튼이 있는 TOP 터치스크린 HMI가 있습니다.',
-    'আসল ওজন বাছাই মেশিন: অ্যালুমিনিয়াম ফ্রেমে নীল টেস্ট ব্লকের উপরে বল-স্ক্রু গ্যান্ট্রি ও সাকশন কাপ, মাঝখানে লোড সেল প্লেট, আর সামনে স্টার্ট, স্টপ ও জরুরি স্টপ বোতামসহ একটি TOP টাচস্ক্রিন HMI।'],
-  'The real machine: the 2-axis gantry with its suction cup, blue test blocks, the load cell (round plate, centre) and the TOP HMI panel with start, stop and emergency stop.': [
-    '실제 설비: 흡착컵이 달린 2축 갠트리, 파란 시험 블록, 로드셀(가운데 원형 판), 그리고 시작·정지·비상정지 버튼이 있는 TOP HMI 패널.',
-    'আসল মেশিন: সাকশন কাপসহ ২-অক্ষের গ্যান্ট্রি, নীল টেস্ট ব্লক, লোড সেল (মাঝের গোল প্লেট) এবং স্টার্ট, স্টপ ও জরুরি স্টপসহ TOP HMI প্যানেল।'],
+  'The weight sorting cell from the operator side: the Mirobot arm beside the load cell, the RealSense D455 camera on its stand, numbered blue blocks on the infeed plate, the 9 numbered slots under the gantry, a signal tower, and the TOP HMI with start, stop and emergency stop buttons.': [
+    '작업자 쪽에서 본 무게 분류 설비: 로드셀 옆의 Mirobot 로봇팔, 스탠드에 단 RealSense D455 카메라, 투입판 위의 번호 붙은 파란 블록, 갠트리 아래 번호가 붙은 9칸, 신호등 타워, 그리고 시작·정지·비상정지 버튼이 있는 TOP HMI.',
+    'অপারেটরের দিক থেকে ওজন বাছাই সেল: লোড সেলের পাশে Mirobot আর্ম, স্ট্যান্ডে RealSense D455 ক্যামেরা, ইনফিড প্লেটে নম্বর দেওয়া নীল ব্লক, গ্যান্ট্রির নিচে নম্বর দেওয়া ৯টি ঘর, একটি সিগন্যাল টাওয়ার, আর স্টার্ট, স্টপ ও জরুরি স্টপ বোতামসহ TOP HMI।'],
+  'The whole machine: the aluminium frame with the 2-axis ball-screw gantry and cable chains on top, the Mirobot arm and blue blocks on the right, and the control cabinet below with the PLC, servo drives, terminal blocks and wiring ducts.': [
+    '설비 전체: 위쪽에 2축 볼스크루 갠트리와 케이블 체인이 있는 알루미늄 프레임, 오른쪽의 Mirobot 로봇팔과 파란 블록, 그리고 아래쪽에 PLC, 서보 드라이브, 단자대, 배선 덕트가 있는 제어반.',
+    'পুরো মেশিন: উপরে ২-অক্ষের বল-স্ক্রু গ্যান্ট্রি ও কেবল চেইনসহ অ্যালুমিনিয়াম ফ্রেম, ডানদিকে Mirobot আর্ম ও নীল ব্লক, আর নিচে PLC, সার্ভো ড্রাইভ, টার্মিনাল ব্লক ও ওয়্যারিং ডাক্টসহ কন্ট্রোল ক্যাবিনেট।'],
+  'The finished cell. Left: the Mirobot arm next to the load cell, the RealSense D455 on its stand, the infeed plate with numbered blocks, the 9 slots and the TOP HMI. Right: the whole machine, with the gantry on top and the PLC, servo drives and wiring in the cabinet below.': [
+    '완성된 설비. 왼쪽: 로드셀 옆의 Mirobot 로봇팔, 스탠드의 RealSense D455, 번호 붙은 블록이 놓인 투입판, 9칸, TOP HMI. 오른쪽: 설비 전체로, 위에는 갠트리, 아래 제어반에는 PLC, 서보 드라이브, 배선이 있습니다.',
+    'সম্পূর্ণ সেল। বাঁয়ে: লোড সেলের পাশে Mirobot আর্ম, স্ট্যান্ডে RealSense D455, নম্বর দেওয়া ব্লকসহ ইনফিড প্লেট, ৯টি ঘর আর TOP HMI। ডানে: পুরো মেশিন, উপরে গ্যান্ট্রি আর নিচের ক্যাবিনেটে PLC, সার্ভো ড্রাইভ ও ওয়্যারিং।'],
   'PLC sorting logic': ['PLC 분류 로직', 'PLC বাছাই লজিক'],
   'Ladder program in six parts: basic operation, coordinate setup, auto run, manual jog, errors and lamps. Step registers drive homing, pick and place, and sorting. A 9-slot weight table is reordered by swapping entries.': [
     '래더 프로그램은 기본 동작, 좌표 설정, 자동 운전, 수동 조그, 에러, 램프의 6개 부분으로 나뉩니다. 스텝 레지스터가 원점 복귀, 픽앤플레이스, 분류를 순서대로 진행합니다. 9칸 무게 테이블은 값을 서로 바꾸는 방식으로 정렬합니다.',
@@ -107,6 +110,33 @@ window.PORTFOLIO_I18N = {
   'The operator app we wrote in Python to run the vision, weighing and robot cell from one window. It links the D455 camera, the PLC load cell (over RS-485) and the WLKATA Mirobot, and shows a live 3D view of the robot.': [
     '비전, 계량, 로봇 설비를 한 화면에서 운영하기 위해 Python으로 만든 운영 프로그램입니다. D455 카메라, PLC 로드셀(RS-485), WLKATA Mirobot을 연결하고, 로봇의 실시간 3D 화면을 보여 줍니다.',
     'ভিশন, ওজন মাপা ও রোবট সেল এক উইন্ডো থেকে চালাতে আমরা Python-এ এই অপারেটর অ্যাপটি লিখেছি। এটি D455 ক্যামেরা, PLC লোড সেল (RS-485-এর মাধ্যমে) ও WLKATA Mirobot-কে যুক্ত করে এবং রোবটের লাইভ 3D ভিউ দেখায়।'],
+  'Motion-X Studio dashboard during a live run, in Korean: the D455 camera view with a detected blue block and its robot coordinates, the 3D robot simulator, machine state, the PLC start bit and block count, load-cell weight, session counts, the live HMI panel and the START, STOP and AUTO buttons.': [
+    '실제 운전 중인 Motion-X Studio 대시보드(한국어 화면): 파란 블록을 찾아 로봇 좌표를 표시한 D455 카메라 화면, 3D 로봇 시뮬레이터, 설비 상태, PLC 시작 비트와 블록 수, 로드셀 무게, 작업 수량, 실시간 HMI 화면, START·STOP·AUTO 버튼.',
+    'লাইভ রানের সময় Motion-X Studio ড্যাশবোর্ড (কোরিয়ান স্ক্রিন): শনাক্ত করা নীল ব্লক ও তার রোবট স্থানাঙ্কসহ D455 ক্যামেরার ছবি, 3D রোবট সিমুলেটর, মেশিনের অবস্থা, PLC স্টার্ট বিট ও ব্লকের সংখ্যা, লোড সেলের ওজন, সেশনের গণনা, লাইভ HMI প্যানেল আর START, STOP ও AUTO বোতাম।'],
+  'The dashboard during a real run (Korean screen). The camera has found a block and shows its X, Y, Z and height; the 3D robot follows the real arm, and the live HMI panel mirrors the TOP touchscreen. One button switches the whole app to English.': [
+    '실제 운전 중인 대시보드(한국어 화면). 카메라가 블록을 찾아 X, Y, Z와 높이를 표시하고, 3D 로봇은 실제 로봇팔을 따라 움직이며, 실시간 HMI 화면은 TOP 터치스크린과 같은 내용을 보여 줍니다. 버튼 하나로 프로그램 전체를 영어로 바꿀 수 있습니다.',
+    'আসল রানের সময় ড্যাশবোর্ড (কোরিয়ান স্ক্রিন)। ক্যামেরা একটি ব্লক খুঁজে তার X, Y, Z ও উচ্চতা দেখায়; 3D রোবট আসল আর্মকে অনুসরণ করে, আর লাইভ HMI প্যানেল TOP টাচস্ক্রিনের মতোই দেখায়। একটি বোতামেই পুরো অ্যাপ ইংরেজিতে বদলে যায়।'],
+  'Motion-X Studio Learning screen, in Korean: a table of the pick-height correction learned for stack layers 1, 2 and 3, with weighed and missed counts and success rates of 87, 96 and 100 percent.': [
+    'Motion-X Studio 학습 화면(한국어): 적층 1·2·3단마다 학습한 집기 높이 보정값, 계량 완료·실패 수, 성공률 87·96·100 %를 보여 주는 표.',
+    'Motion-X Studio-এর লার্নিং স্ক্রিন (কোরিয়ান): স্তূপের ১, ২ ও ৩ নম্বর স্তরের জন্য শেখা তোলার উচ্চতার সংশোধন, ওজন নেওয়া ও মিস হওয়ার সংখ্যা এবং ৮৭, ৯৬ ও ১০০ শতাংশ সাফল্যের হারসহ একটি টেবিল।'],
+  'The Learning screen after real runs: the pick-height correction learned for each stack layer, with 13, 24 and 22 blocks weighed and success rates of 87 %, 96 % and 100 %.': [
+    '실제 운전 후의 학습 화면: 적층 단마다 학습한 집기 높이 보정값으로, 13개·24개·22개 블록을 계량했고 성공률은 87 %, 96 %, 100 %입니다.',
+    'আসল রানের পর লার্নিং স্ক্রিন: স্তূপের প্রতিটি স্তরের জন্য শেখা তোলার উচ্চতার সংশোধন; ১৩, ২৪ ও ২২টি ব্লকের ওজন নেওয়া হয়েছে, সাফল্যের হার ৮৭ %, ৯৬ % ও ১০০ %।'],
+  'Motion-X Studio automatic calibration screen, in Korean: the run and cancel buttons, the last calibration on 2026-12-17 with an average error of 1.0 mm, and the D455 camera view with a detected block marked with its robot coordinates.': [
+    'Motion-X Studio 자동 보정 화면(한국어): 실행·취소 버튼, 2026-12-17 최근 보정과 평균 오차 1.0 mm, 그리고 찾은 블록을 로봇 좌표와 함께 표시한 D455 카메라 화면.',
+    'Motion-X Studio-এর স্বয়ংক্রিয় ক্যালিব্রেশন স্ক্রিন (কোরিয়ান): চালু ও বাতিল বোতাম, ২০২৬-১২-১৭ তারিখের শেষ ক্যালিব্রেশন ও গড় ত্রুটি ১.০ মিমি, আর রোবট স্থানাঙ্কসহ শনাক্ত করা ব্লক দেখানো D455 ক্যামেরার ছবি।'],
+  'Automatic camera-to-robot calibration: the robot visits 36 points in about 3 minutes. The last run gave an average error of 1.0 mm; the camera view shows a block found at X164 Y62 Z119, 94 mm high.': [
+    '카메라-로봇 자동 보정: 로봇이 약 3분 동안 36개 지점을 이동합니다. 최근 보정의 평균 오차는 1.0 mm이며, 카메라 화면은 X164 Y62 Z119, 높이 94 mm에서 찾은 블록을 보여 줍니다.',
+    'ক্যামেরা-থেকে-রোবট স্বয়ংক্রিয় ক্যালিব্রেশন: রোবট প্রায় ৩ মিনিটে ৩৬টি বিন্দুতে যায়। শেষবারের গড় ত্রুটি ছিল ১.০ মিমি; ক্যামেরার ছবিতে X164 Y62 Z119-এ পাওয়া ৯৪ মিমি উঁচু একটি ব্লক দেখা যাচ্ছে।'],
+  'Motion-X Studio Users screen, in Korean: buttons to add a face ID, re-scan, set Admin or Operator and delete, and a table of registered users with role, department, photo count and date. Other team members\' names are blurred.': [
+    'Motion-X Studio 사용자 화면(한국어): 얼굴 ID 등록, 다시 스캔, 관리자·작업자 지정, 삭제 버튼과 권한, 부서, 사진 수, 등록일이 있는 사용자 표. 다른 팀원의 이름은 흐리게 처리했습니다.',
+    'Motion-X Studio-এর ব্যবহারকারী স্ক্রিন (কোরিয়ান): ফেস আইডি যোগ, আবার স্ক্যান, অ্যাডমিন বা অপারেটর নির্ধারণ ও মুছে ফেলার বোতাম, আর ভূমিকা, বিভাগ, ছবির সংখ্যা ও তারিখসহ নিবন্ধিত ব্যবহারকারীদের টেবিল। দলের অন্য সদস্যদের নাম ঝাপসা করা হয়েছে।'],
+  'Part of the Motion-X log: the app auto-locks after no use, a face login unlocks it, the PLC login and pause bits switch with it, and a dropped PLC Ethernet link is reopened automatically.': [
+    'Motion-X 기록의 일부: 사용하지 않으면 자동으로 잠기고, 얼굴 로그인으로 풀리며, PLC 로그인·일시정지 비트가 함께 바뀌고, 끊어진 PLC 이더넷 연결을 자동으로 다시 엽니다.',
+    'Motion-X লগের একটি অংশ: ব্যবহার না হলে অ্যাপ নিজে লক হয়, ফেস লগইনে খোলে, PLC লগইন ও পজ বিট সাথে সাথে বদলায়, আর বিচ্ছিন্ন PLC ইথারনেট সংযোগ স্বয়ংক্রিয়ভাবে আবার চালু হয়।'],
+  'Left: the Users screen, where an Admin adds or re-scans face IDs and sets roles; the face model retrains after every change (teammates\' names blurred). Right: the log, showing auto-lock, face login, the PLC bits M00950 and M0002E following the login, and the PLC link reconnecting by itself.': [
+    '왼쪽: 사용자 화면. 관리자가 얼굴 ID를 등록하거나 다시 스캔하고 권한을 정하며, 변경할 때마다 얼굴 모델이 다시 학습됩니다(팀원 이름은 흐리게 처리). 오른쪽: 기록 화면으로, 자동 잠금, 얼굴 로그인, 로그인에 따라 바뀌는 PLC 비트 M00950·M0002E, 스스로 다시 연결되는 PLC 통신을 보여 줍니다.',
+    'বাঁয়ে: ব্যবহারকারী স্ক্রিন, যেখানে অ্যাডমিন ফেস আইডি যোগ বা আবার স্ক্যান করেন এবং ভূমিকা ঠিক করেন; প্রতিটি পরিবর্তনের পর ফেস মডেল আবার শেখে (সহকর্মীদের নাম ঝাপসা)। ডানে: লগ, যেখানে স্বয়ংক্রিয় লক, ফেস লগইন, লগইনের সাথে বদলানো PLC বিট M00950 ও M0002E, আর নিজে থেকে আবার সংযুক্ত হওয়া PLC লিংক দেখা যায়।'],
   'Screen': ['화면', 'স্ক্রিন'],
   'What it does': ['기능', 'কী করে'],
   'Face login': ['얼굴 인식 로그인', 'ফেস লগইন'],
