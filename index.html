@@ -58,6 +58,7 @@ header.hero{padding-top:56px;display:flex;flex-direction:column;gap:18px;border-
 .links{display:flex;flex-wrap:wrap;gap:12px}
 .btn{font-family:var(--mono);font-size:.85rem;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--panel);padding:8px 14px;border-radius:4px}
 .btn:hover{border-color:var(--accent)}
+.btn-pdf{border-color:var(--accent);color:var(--accent);font-weight:600}
 
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
@@ -156,6 +157,8 @@ footer{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:
   <div class="role">Automation &amp; Robotics Engineer</div>
   <p>I build industrial automation cells end to end: PLC ladder logic and motion control, HMI and SCADA screens, and the Python vision and robot code that ties them together. My projects include a cell that sorts parts by weight using a PLC-driven gantry, a 6-axis robot arm and a 3D depth camera, a conveyor line that sorts parts by length, and a 6-floor elevator controlled by a PLC and an HMI.</p>
   <div class="links">
+    <a class="btn btn-pdf" href="pdf/Md_Nazmul_Haque_Portfolio_EN.pdf" download>Portfolio PDF · English ⤓</a>
+    <a class="btn btn-pdf" href="pdf/Md_Nazmul_Haque_Portfolio_KO.pdf" download>Portfolio PDF · Korean ⤓</a>
     <a class="btn" href="https://github.com/haquemdnazmul" target="_blank" rel="noopener">GitHub · haquemdnazmul</a>
     <a class="btn" href="https://scholar.google.com/citations?user=BSvhaNAAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
     <a class="btn" href="#project">Weight sorting cell ↓</a>
@@ -560,7 +563,7 @@ document.querySelectorAll('.sim-load').forEach(function (btn) {
   });
 });
 </script>
-<script src="i18n.js"></script>
+<script src="i18n.js?v=20261218"></script>
 <script>
 // Language switcher: every text node and label is looked up by its English wording in i18n.js.
 (function () {

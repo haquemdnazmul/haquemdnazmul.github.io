@@ -480,6 +480,8 @@ window.PORTFOLIO_I18N = {
   'Publication': ['논문', 'প্রকাশনা'],
   'Publications': ['논문 및 연구 성과', 'প্রকাশনা'],
   'Research done at the Nano Circuit Design Lab, Inje University.': ['인제대학교 나노회로설계(NCDL) 연구실에서 수행한 연구입니다.', 'ইনজে বিশ্ববিদ্যালয়ের ন্যানো সার্কিট ডিজাইন ল্যাবে করা গবেষণা।'],
+  'Portfolio PDF · English ⤓': ['포트폴리오 PDF · 영문 ⤓', 'পোর্টফোলিও PDF · ইংরেজি ⤓'],
+  'Portfolio PDF · Korean ⤓': ['포트폴리오 PDF · 한국어 ⤓', 'পোর্টফোলিও PDF · কোরিয়ান ⤓'],
   'Google Scholar profile ↗': ['Google Scholar 프로필 ↗', 'Google Scholar প্রোফাইল ↗'],
   "Master's thesis, Inje University Graduate School ·": ['석사 학위논문, 인제대학교 대학원 ·', 'মাস্টার্স থিসিস, ইনজে বিশ্ববিদ্যালয় স্নাতকোত্তর স্কুল ·'],
   'Korean Institute of Communications and Information Sciences (KICS) Conference, pp. 399–401 ·': ['한국통신학회 학술대회논문집, pp. 399–401 ·', 'কোরিয়ান ইনস্টিটিউট অব কমিউনিকেশনস অ্যান্ড ইনফরমেশন সায়েন্সেস (KICS) সম্মেলন, পৃ. ৩৯৯–৪০১ ·'],
